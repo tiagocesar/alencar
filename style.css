@@ -475,8 +475,7 @@ kbd {
 
 /* Files */
 
-.files,
-.download {
+.files {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 48px clamp(36px, 7vw, 96px);
@@ -514,7 +513,17 @@ kbd {
 /* Download */
 
 .download {
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
   background: var(--panel);
+  text-align: center;
+}
+
+.download .text {
+  margin: 0 auto;
+}
+
+.download p {
+  text-wrap: balance;
 }
 
 .download .button {
@@ -524,23 +533,6 @@ kbd {
 .needs {
   color: var(--muted);
   font-size: 16px;
-}
-
-.install h3 {
-  font-size: 20px;
-}
-
-.install p,
-.install ol {
-  margin-top: 12px;
-}
-
-.install ol {
-  padding-left: 1.3em;
-}
-
-.install li + li {
-  margin-top: 8px;
 }
 
 blockquote {
