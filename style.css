@@ -192,25 +192,46 @@ kbd {
   text-decoration: none;
 }
 
-.top nav {
+.sections {
   display: flex;
   gap: 24px;
   margin-left: auto;
   font-size: 16px;
 }
 
-.lang {
-  padding: 10px 0;
-  color: var(--muted);
-  font-size: 16px;
+.languages {
+  display: flex;
+  gap: 4px;
 }
 
-.top nav a {
+.languages a {
+  padding: 12px 6px;
+}
+
+.languages img {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--border);
+  opacity: 0.55;
+}
+
+.languages a:hover img {
+  opacity: 1;
+}
+
+/* The language of the page */
+.languages [aria-current] img {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--text);
+  opacity: 1;
+}
+
+.sections a {
   padding: 10px 0;
   text-decoration: none;
 }
 
-.top nav a:hover {
+.sections a:hover {
   text-decoration: underline;
 }
 
@@ -599,12 +620,12 @@ blockquote footer {
     padding-block: 6px;
   }
 
-  .top nav {
+  .sections {
     order: 1;
     width: 100%;
   }
 
-  .top nav a {
+  .sections a {
     padding: 6px 0;
   }
 

@@ -14,6 +14,7 @@ meta:
 
 nav:
   label: "Página"
+  languages: "Idioma"
   writing: "Escrita"
   files: "Seus arquivos"
   download: "Baixar"

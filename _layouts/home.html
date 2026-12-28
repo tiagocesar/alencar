@@ -40,14 +40,16 @@
   <body>
     <header class="top">
       <a class="name" href="#start"><img src="{{ "/assets/icon.svg" | relative_url }}" alt="" width="40" height="40" />Alencar</a>
-      <nav aria-label="{{ t.nav.label }}">
+      <nav class="sections" aria-label="{{ t.nav.label }}">
         <a href="#writing">{{ t.nav.writing }}</a>
         <a href="#files">{{ t.nav.files }}</a>
         <a href="#download">{{ t.nav.download }}</a>
       </nav>
-      {%- for lang in site.languages %}{% unless lang == page.lang %}{% assign other = site.data[lang] %}
-      <a class="lang" href="{{ other.path | relative_url }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.name }}</a>
-      {%- endunless %}{% endfor %}
+      <nav class="languages" aria-label="{{ t.nav.languages }}">
+        {%- for lang in site.languages %}{% assign each = site.data[lang] %}
+        <a href="{{ each.path | relative_url }}" lang="{{ each.code }}" hreflang="{{ each.code }}" title="{{ each.name }}"{% if lang == page.lang %} aria-current="page"{% endif %}><img src="{{ "/assets/flags/" | append: lang | append: ".svg" | relative_url }}" alt="{{ each.name }}" width="28" height="20" /></a>
+        {%- endfor %}
+      </nav>
     </header>
 
     <main id="start">
