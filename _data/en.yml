@@ -4,7 +4,7 @@
 code: "en"
 locale: "en_US"
 name: "English"
-path: "/"
+path: "/en/"
 
 meta:
   title: "Alencar, a simple Mac app for writing books"

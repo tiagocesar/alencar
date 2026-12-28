@@ -1,4 +1,29 @@
 ---
-layout: home
+layout: null
 lang: en
 ---
+{%- assign default = site.data[site.languages.first] -%}
+<!doctype html>
+<html lang="{{ default.code }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% include about.html %}
+    <script>
+      // Goes to the first language of the browser that the site has.
+      const pages = {
+        {%- for lang in site.languages %}
+        "{{ site.data[lang].code | split: "-" | first }}": "{{ site.data[lang].path | relative_url }}",
+        {%- endfor %}
+      };
+      const language = navigator.languages.map((code) => code.split("-")[0]).find((code) => code in pages);
+      location.replace((pages[language] ?? "{{ default.path | relative_url }}") + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ default.path | relative_url }}" /></noscript>
+  </head>
+  <body>
+    {%- for lang in site.languages %}
+    <p><a href="{{ site.data[lang].path | relative_url }}" lang="{{ site.data[lang].code }}">{{ site.data[lang].name }}</a></p>
+    {%- endfor %}
+  </body>
+</html>
