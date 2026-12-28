@@ -43,10 +43,10 @@
     <main id="start">
       <section class="hero">
         <h1><span class="marker" aria-hidden="true"># </span>Um app simples para escrever livros no Mac<span class="caret" aria-hidden="true"></span></h1>
-        <p>Abra e escreva. O livro inteiro é um texto só, você se orienta pelos títulos, e tudo é salvo enquanto você digita.</p>
+        <p>Abra e escreva. O livro inteiro é um único arquivo. Os títulos permitem que você navegue por ele, e tudo é salvo enquanto você digita.</p>
         <div class="get">
           <a class="button" href="https://github.com/tiagocesar/alencar/releases/">Baixar para Mac</a>
-          <span>Versão inicial, para macOS 13 ou posterior em Macs com chip Apple</span>
+          <span>Versão de pré-lançamento; macOS 13 ou posterior em Macs com chip Apple</span>
         </div>
       </section>
 
@@ -67,30 +67,30 @@
       <section class="points" id="writing">
         <div>
           <h2>Títulos viram a estrutura</h2>
-          <p>Comece uma linha com <code>#</code> e ela vira uma parte ou um capítulo. A estrutura acompanha o que você digita, e um clique leva até lá.</p>
+          <p>Comece uma linha com <code>#</code> e ela vira uma parte ou um capítulo. A estrutura acompanha o que você digita, e você pode usá-la para navegar pelo manuscrito.</p>
         </div>
         <div>
-          <h2>A formatação não atrapalha</h2>
-          <p>Escreva <code>*itálico*</code> ou <code>**negrito**</code>. Os símbolos só aparecem na linha em que você está trabalhando.</p>
+          <h2>Formatação linha a linha</h2>
+          <p>Escreva <code>*itálico*</code> ou <code>**negrito**</code>. Os símbolos só aparecem na linha em que você está trabalhando. Ao sair dela, você vê o resultado formatado.</p>
         </div>
         <div>
-          <h2>As notas ficam ao lado do texto</h2>
-          <p>Guarde personagens, lugares e pontas soltas em arquivos do mesmo livro. Só o manuscrito conta para a meta de palavras.</p>
+          <h2>Nenhuma estrutura imposta</h2>
+          <p>O Alencar só precisa do seu manuscrito; os outros arquivos - personagens, lugares, pontas soltas - têm a estrutura que funcionar para você. Ou nenhuma.</p>
         </div>
       </section>
 
       <section class="focus">
         <div class="text">
           <h2>Um parágrafo de cada vez</h2>
-          <p>O modo de foco enche a tela com o seu texto e escurece tudo, menos o parágrafo em que você está. A sua linha fica sempre na mesma altura enquanto você digita. Pressione <kbd>Esc</kbd> para voltar.</p>
+          <p>O modo de foco permite que você se concentre 100% no seu texto; ele escurece tudo, menos o parágrafo em que você está trabalhando.</p>
         </div>
         <img src="../assets/screenshots/pt-br/focus-mode.webp" width="2940" height="1846" loading="lazy" alt="Modo de foco: uma tela cheia e escura com um parágrafo claro, e o texto ao redor apagado." />
       </section>
 
       <section class="reading">
         <div class="text">
-          <h2>Depois, leia como um livro</h2>
-          <p>O modo de visualização mostra o texto em Literata, uma fonte feita para leituras longas. Exporte um PDF para ter o mesmo texto em páginas numeradas, em que cada capítulo começa em uma nova página.</p>
+          <h2>Visualização em tempo real e exportação</h2>
+          <p>A visualização em tempo real mostra o seu texto em Literata, uma fonte feita para leituras longas. Exporte um PDF para compartilhar facilmente o seu manuscrito atual com amigos, com a família ou com quem edita o seu livro. Mais formatos em breve!</p>
         </div>
         <div class="pages">
           <img class="view" src="../assets/screenshots/pt-br/view-mode.webp" width="2000" height="1250" loading="lazy" alt="Modo de visualização no tema sépia, com o primeiro capítulo composto como em um livro impresso." />
@@ -101,7 +101,7 @@
       <section class="files" id="files">
         <div class="text">
           <h2>Seus livros são arquivos comuns</h2>
-          <p>Cada livro é uma pasta de arquivos Markdown, que qualquer editor de texto abre. Se você deixar de usar o Alencar, continua com tudo o que escreveu.</p>
+          <p>Cada livro é apenas uma pasta com arquivos Markdown (e um arquivo de configuração), que qualquer editor de texto abre. Você pode deixar de usar o Alencar e continuar com tudo o que escreveu. Ou até apontar outro editor para a mesma pasta em que o Alencar guarda os seus arquivos e trabalhar nela.</p>
           <pre aria-label="Um exemplo de pasta de livros">Alencar
 └ A Página 41
   ├ Manuscrito.md
@@ -111,43 +111,33 @@
         </div>
         <dl>
           <dt>Salvos enquanto você digita</dt>
-          <dd>Um segundo depois de cada pausa, e também quando você troca de arquivo ou fecha o app.</dd>
+          <dd>Nunca mais se preocupe em perder trabalho porque esqueceu de salvar.</dd>
           <dt>No iCloud Drive</dt>
-          <dd>Seus livros são sincronizados entre os seus Macs. Sem o iCloud Drive, eles ficam em Documentos, ou você pode escolher outra pasta.</dd>
-          <dt>As duas versões preservadas</dt>
-          <dd>Se um arquivo mudar em outro Mac enquanto você digita, o seu texto vai para um segundo arquivo. Nenhum dos dois é substituído.</dd>
-          <dt>Um backup, se você quiser</dt>
-          <dd>Escolha um segundo lugar, como outro disco, e o Alencar mantém ali uma cópia de todos os seus livros.</dd>
+          <dd>Seus livros são sincronizados entre os seus dispositivos Apple. Sem o iCloud Drive, eles ficam em Documentos, ou você pode escolher outra pasta.</dd>
+          <dt>Seus arquivos são sagrados</dt>
+          <dd>Se um arquivo mudar em outro Mac enquanto você digita, o seu texto vai para um segundo arquivo. Nenhum dos dois é substituído. Depois, você pode resolver as diferenças com calma.</dd>
+          <dt>Suporte nativo a backups</dt>
+          <dd>Você pode escolher um segundo lugar para guardar os seus livros; o Alencar mantém cópias deles ali automaticamente. Aponte para a sua pasta do Dropbox e tenha dois backups sem nenhum esforço.</dd>
         </dl>
       </section>
 
       <section class="download" id="download">
         <div class="text">
           <h2>Baixe o Alencar</h2>
-          <p>O Alencar está no início do desenvolvimento. Ele está disponível em português do Brasil e em inglês, com correção ortográfica nos dois idiomas.</p>
+          <p>O Alencar está no início do desenvolvimento. Ele oferece suporte a português do Brasil e inglês, tanto na interface quanto no corretor ortográfico.</p>
           <a class="button" href="https://github.com/tiagocesar/alencar/releases/">Baixar para Mac</a>
-          <p class="needs">Você precisa do macOS 13 ou posterior e de um Mac com chip Apple (M1 ou mais novo).</p>
-        </div>
-        <div class="install">
-          <h3>Na primeira vez que abrir</h3>
-          <p>A Apple não verificou esta versão inicial, por isso o macOS a bloqueia até você permitir.</p>
-          <ol>
-            <li>Abra a imagem de disco e arraste o Alencar para Aplicativos.</li>
-            <li>Abra o Alencar e feche o aviso.</li>
-            <li>Nos Ajustes do Sistema, vá a Privacidade e Segurança, role para baixo e clique em Abrir Mesmo Assim.</li>
-          </ol>
+          <p class="needs">macOS 13 ou posterior; chip Apple (M1 ou mais novo).</p>
         </div>
       </section>
 
       <blockquote>
         <p>Quero que o Alencar seja uma ferramenta na sua jornada de escrever um livro, para que você simplesmente abra o app e trabalhe, em vez de precisar aprender uma nova ferramenta do zero.</p>
-        <footer>Do livro de exemplo que vem com o app</footer>
+        <footer>Tiago C, autor</footer>
       </blockquote>
     </main>
 
     <footer class="end">
       <span>Alencar</span>
-      <a href="https://github.com/tiagocesar/alencar">GitHub</a>
       <a href="https://github.com/tiagocesar/alencar/releases/">Todas as versões</a>
     </footer>
 
