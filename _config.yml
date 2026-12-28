@@ -2,8 +2,8 @@
 url: https://tiagocesar.github.io
 baseurl: /alencar
 
-# Each language has its text in _data and its page in the folder of its path.
-# The first one is the default.
+# Each language has its text in _data and a small page here. The first one is the
+# default, and its page is index.html.
 languages: [en, pt-br]
 
 exclude: [Dockerfile, Makefile, README.md]
