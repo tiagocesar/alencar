@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- icon.icns is made from this file: render it at 1024 pixels with a transparent
+       background, scale it with sips, and join the sizes with iconutil. -->
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a322b" />
+      <stop offset="1" stop-color="#12100e" />
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="430" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb84d" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="#f0922b" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#f0922b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="page" cx="512" cy="520" r="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3d6" />
+      <stop offset="0.5" stop-color="#ecd9b4" />
+      <stop offset="1" stop-color="#a08c6d" />
+    </radialGradient>
+    <linearGradient id="cursor" y1="226" x2="0" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff2cf" />
+      <stop offset="1" stop-color="#ffb13d" />
+    </linearGradient>
+    <path id="beam" d="M424 226C472 226 512 240 512 284V592C512 636 472 650 424 650M600 226C552 226 512 240 512 284M512 592C512 636 552 650 600 650" fill="none" stroke-linecap="round" />
+    <filter id="blur" x="-1" width="3" y="-0.5" height="2"><feGaussianBlur stdDeviation="26" /></filter>
+    <clipPath id="shape"><rect x="100" y="100" width="824" height="824" rx="186" /></clipPath>
+    <g id="half">
+      <path d="M512 806C440 752 318 738 206 766V500C318 472 440 486 512 540Z" fill="#5d4b36" />
+      <path d="M512 782C440 728 318 714 206 742V476C318 448 440 462 512 516Z" fill="url(#page)" />
+      <g fill="none" stroke="#7a6547" stroke-width="15" stroke-linecap="round">
+        <path d="M262 539C320 530 378 534 430 550" />
+        <path d="M262 597C320 588 378 592 430 608" />
+        <path d="M262 655C295 650 325 649 356 652" />
+      </g>
+    </g>
+  </defs>
+  <g clip-path="url(#shape)">
+    <path d="M100 100h824v824H100z" fill="url(#night)" />
+    <path d="M100 100h824v824H100z" fill="url(#glow)" />
+    <use href="#half" />
+    <use href="#half" transform="matrix(-1 0 0 1 1024 0)" />
+    <path d="M512 516V782" stroke="#8a6f49" stroke-width="6" />
+    <use href="#beam" stroke="#ffb13d" stroke-width="54" filter="url(#blur)" />
+    <use href="#beam" stroke="url(#cursor)" stroke-width="40" />
+  </g>
+</svg>

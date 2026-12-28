@@ -1,0 +1,556 @@
+/* The fonts are those of the app: Recursive for writing, Literata for reading. */
+@font-face {
+  font-family: "Recursive";
+  font-weight: 300 1000;
+  font-display: swap;
+  src: url("assets/fonts/recursive.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("assets/fonts/literata.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("assets/fonts/literata-italic.woff2") format("woff2");
+}
+
+/* The colors are those of the themes of the app. A section with its own class
+   always has that theme, whatever the page has. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #fdfcfa;
+  --panel: #f5f2ec;
+  --border: #e3ddd2;
+  --hover: #ebe6dc;
+  --text: #24211d;
+  --muted: #6f685e;
+}
+
+[data-theme="sepia"],
+.reading {
+  color-scheme: light;
+  --background: #f5ecd9;
+  --panel: #ece1c9;
+  --border: #d8caab;
+  --hover: #dfd2b4;
+  --text: #43321f;
+  --muted: #6f5c3f;
+}
+
+[data-theme="dark"],
+.focus {
+  color-scheme: dark;
+  --background: #1b1a18;
+  --panel: #151412;
+  --border: #302d29;
+  --hover: #2a2825;
+  --text: #dcd6cb;
+  --muted: #9b9487;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  --gutter: max(20px, 5vw, (100vw - 1200px) / 2);
+  margin: 0;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--text);
+  font: 18px/1.6 "Literata", Georgia, serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid #d98a2b;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+.name,
+.button,
+code,
+kbd,
+pre {
+  font-family: "Recursive", ui-monospace, monospace;
+  font-variation-settings: "MONO" 0.5;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+ol,
+pre {
+  margin: 0;
+}
+
+h1 {
+  max-width: 17em;
+  font-size: clamp(34px, 5.4vw, 60px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+kbd {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--hover);
+  font-size: 0.88em;
+}
+
+.text {
+  max-width: 34em;
+}
+
+.text > * + * {
+  margin-top: 16px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--background);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--text) 86%, var(--background));
+}
+
+/* Top */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 20px var(--gutter);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.lang {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.top nav a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.top nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(32px, 4vw, 52px);
+}
+
+.hero > p {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.6vw, 21px);
+}
+
+/* The title is the line with the cursor, so it shows its markdown, as in the app. */
+.marker {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin: 0 -7px 0 4px;
+  background: currentColor;
+  vertical-align: -0.17em;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+.get span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Editor and themes */
+
+.window {
+  padding: 0 var(--gutter);
+}
+
+.shots img {
+  display: none;
+  width: 100%;
+  border-radius: 1.1% / 1.76%;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 24px 60px -20px rgb(40 25 5 / 0.35);
+}
+
+:root:not([data-theme]) .light,
+[data-theme="light"] .light,
+[data-theme="sepia"] .sepia,
+[data-theme="dark"] .dark {
+  display: block;
+}
+
+.themes {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 16px;
+}
+
+.themes[hidden] {
+  display: none;
+}
+
+.themes legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.themes label {
+  position: relative;
+  cursor: pointer;
+}
+
+.themes input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.themes span {
+  display: block;
+  padding: 8px 20px;
+  border-radius: 8px;
+}
+
+.themes :checked + span {
+  background: var(--hover);
+  font-weight: 700;
+}
+
+.themes :focus-visible + span {
+  outline: 3px solid #d98a2b;
+}
+
+/* Writing */
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px clamp(28px, 4vw, 56px);
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+}
+
+.points h2 {
+  font-size: 22px;
+}
+
+.points p {
+  margin-top: 10px;
+}
+
+/* Focus mode: the picture has the color of the section, so it has no edge. */
+
+.focus {
+  padding-top: clamp(64px, 8vw, 112px);
+  background: var(--background);
+  color: var(--text);
+}
+
+.focus .text {
+  margin: 0 var(--gutter) clamp(28px, 4vw, 48px);
+}
+
+.focus img {
+  width: 100%;
+  max-height: 860px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
+}
+
+[data-theme="dark"] .focus {
+  border-top: 1px solid var(--border);
+}
+
+/* View mode and PDF */
+
+.reading {
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+  background: var(--background);
+  color: var(--text);
+}
+
+.pages {
+  position: relative;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: 0 14% 7% 0;
+}
+
+.pages .view {
+  width: 100%;
+  border-radius: 1.1% / 1.76%;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 24px 60px -20px rgb(67 50 31 / 0.4);
+}
+
+.pages .pdf {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 20px 50px -12px rgb(67 50 31 / 0.5);
+}
+
+/* Files */
+
+.files,
+.download {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 48px clamp(36px, 7vw, 96px);
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+}
+
+[data-theme="sepia"] .files {
+  border-top: 1px solid var(--border);
+}
+
+.files pre {
+  margin-top: 28px;
+  padding: 20px 24px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 16px;
+  font-variation-settings: "MONO" 1;
+  line-height: 1.6;
+}
+
+.files dt {
+  font-weight: 700;
+}
+
+.files dd {
+  margin: 4px 0 24px;
+}
+
+.files dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Download */
+
+.download {
+  background: var(--panel);
+}
+
+.download .button {
+  margin-top: 24px;
+}
+
+.needs {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.install h3 {
+  font-size: 20px;
+}
+
+.install p,
+.install ol {
+  margin-top: 12px;
+}
+
+.install ol {
+  padding-left: 1.3em;
+}
+
+.install li + li {
+  margin-top: 8px;
+}
+
+blockquote {
+  margin: 0;
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+}
+
+blockquote p {
+  max-width: 30em;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+blockquote footer {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 24px var(--gutter) 40px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+}
+
+.end span {
+  flex: 1;
+}
+
+/* On a phone, a whole window would be too small to read, so it runs off the edge. */
+@media (max-width: 700px) {
+  .top nav {
+    order: 1;
+    width: 100%;
+  }
+
+  .window {
+    padding-right: 0;
+  }
+
+  .shots {
+    padding: 1px 0 1px 1px;
+    overflow: hidden;
+  }
+
+  .shots img {
+    width: 640px;
+    max-width: none;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+  }
+
+  .themes {
+    margin-right: auto;
+    transform: translateX(calc(var(--gutter) / -2));
+  }
+
+  .focus img {
+    height: 460px;
+    object-position: 34% 30%;
+  }
+
+  .pages {
+    padding: 0 0 34%;
+  }
+
+  .pages .pdf {
+    width: 52%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .caret {
+    animation: none;
+  }
+}

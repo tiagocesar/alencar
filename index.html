@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alencar, a simple Mac app for writing books</title>
+    <meta name="description" content="Alencar is a simple macOS app for writing books. One file for your text, an outline made from your headings, a focus mode, and a PDF that reads like a book." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alencar" />
+    <meta property="og:description" content="A simple Mac app for writing books." />
+    <meta property="og:url" content="https://tiagocesar.github.io/alencar/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:image" content="https://tiagocesar.github.io/alencar/assets/share-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Alencar window, with a novel and its outline." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://tiagocesar.github.io/alencar/" />
+    <link rel="alternate" hreflang="en" href="https://tiagocesar.github.io/alencar/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://tiagocesar.github.io/alencar/pt-br/" />
+    <link rel="alternate" hreflang="x-default" href="https://tiagocesar.github.io/alencar/" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Follows the system until the visitor chooses, like the app. Without
+      // JavaScript, the page is light.
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="name" href="#start"><img src="assets/icon.svg" alt="" width="40" height="40" />Alencar</a>
+      <nav aria-label="Page">
+        <a href="#writing">Writing</a>
+        <a href="#files">Your files</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="lang" href="pt-br/index.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    </header>
+
+    <main id="start">
+      <section class="hero">
+        <h1><span class="marker" aria-hidden="true"># </span>A simple Mac app for writing books<span class="caret" aria-hidden="true"></span></h1>
+        <p>Open it and write. The whole book is one text, your headings are the way around it, and everything is saved as you type.</p>
+        <div class="get">
+          <a class="button" href="https://github.com/tiagocesar/alencar/releases/">Download for Mac</a>
+          <span>Early version, for macOS 13 or later on Apple silicon</span>
+        </div>
+      </section>
+
+      <section class="window" aria-label="The editor">
+        <div class="shots">
+          <img class="light" src="assets/screenshots/en/editor-light.webp" width="2480" height="1550" alt="Alencar with a novel open: the files of the book on the left, the text in the middle, and an outline of parts, chapters and scenes on the right." />
+          <img class="sepia" src="assets/screenshots/en/editor-sepia.webp" width="2480" height="1550" loading="lazy" alt="The same window in the sepia theme." />
+          <img class="dark" src="assets/screenshots/en/editor-dark.webp" width="2480" height="1550" loading="lazy" alt="The same window in the dark theme." />
+        </div>
+        <fieldset class="themes" hidden>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+          <label><input type="radio" name="theme" value="sepia" /><span>Sepia</span></label>
+          <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+        </fieldset>
+      </section>
+
+      <section class="points" id="writing">
+        <div>
+          <h2>Headings become the outline</h2>
+          <p>Start a line with <code>#</code> and it is a part or a chapter. The outline follows while you type, and a click takes you there.</p>
+        </div>
+        <div>
+          <h2>Formatting stays out of sight</h2>
+          <p>Write <code>*italic*</code> or <code>**bold**</code>. The symbols show only on the line you are working on.</p>
+        </div>
+        <div>
+          <h2>Notes live beside the text</h2>
+          <p>Keep characters, places and loose ends as files in the same book. Only the manuscript counts towards your word goal.</p>
+        </div>
+      </section>
+
+      <section class="focus">
+        <div class="text">
+          <h2>One paragraph at a time</h2>
+          <p>Focus mode fills the screen with your text and dims everything except the paragraph you are in. Your line stays at the same height while you type. Press <kbd>Esc</kbd> to come back.</p>
+        </div>
+        <img src="assets/screenshots/en/focus-mode.webp" width="2940" height="1846" loading="lazy" alt="Focus mode: a dark full screen with one bright paragraph, and the text around it dimmed." />
+      </section>
+
+      <section class="reading">
+        <div class="text">
+          <h2>Then read it like a book</h2>
+          <p>View mode shows your text in Literata, a typeface made for long reading. Export a PDF to get the same text as numbered pages, where each chapter starts on a new page.</p>
+        </div>
+        <div class="pages">
+          <img class="view" src="assets/screenshots/en/view-mode.webp" width="2000" height="1250" loading="lazy" alt="View mode in the sepia theme, with the opening chapter set like a printed book." />
+          <img class="pdf" src="assets/screenshots/en/pdf-page.webp" width="999" height="1414" loading="lazy" alt="Page 2 of the exported PDF." />
+        </div>
+      </section>
+
+      <section class="files" id="files">
+        <div class="text">
+          <h2>Your books are ordinary files</h2>
+          <p>Each book is a folder of Markdown files, which any text editor can open. You can stop using Alencar and still have everything you wrote.</p>
+          <pre aria-label="An example of a books folder">Alencar
+└ The Forty-First Page
+  ├ Manuscript.md
+  ├ Characters.md
+  ├ Places.md
+  └ Loose ends.md</pre>
+        </div>
+        <dl>
+          <dt>Saved as you type</dt>
+          <dd>A second after you pause, and again when you switch files or quit.</dd>
+          <dt>In iCloud Drive</dt>
+          <dd>Your books sync between your Macs. Without iCloud Drive they go in Documents, or you can choose another folder.</dd>
+          <dt>Both versions kept</dt>
+          <dd>If a file changes on another Mac while you type, your text goes into a second file. Neither one is overwritten.</dd>
+          <dt>A backup, if you want one</dt>
+          <dd>Choose a second place, such as another drive, and Alencar keeps a copy of all your books there.</dd>
+        </dl>
+      </section>
+
+      <section class="download" id="download">
+        <div class="text">
+          <h2>Get Alencar</h2>
+          <p>Alencar is in early development. It is in English and Brazilian Portuguese, with spell check for both.</p>
+          <a class="button" href="https://github.com/tiagocesar/alencar/releases/">Download for Mac</a>
+          <p class="needs">You need macOS 13 or later and a Mac with Apple silicon (M1 or newer).</p>
+        </div>
+        <div class="install">
+          <h3>The first time you open it</h3>
+          <p>Apple has not checked this early version, so macOS blocks it until you allow it.</p>
+          <ol>
+            <li>Open the disk image and drag Alencar to Applications.</li>
+            <li>Open Alencar, and close the warning.</li>
+            <li>In System Settings, go to Privacy &amp; Security, scroll down, and click Open Anyway.</li>
+          </ol>
+        </div>
+      </section>
+
+      <blockquote>
+        <p>I want Alencar to be a tool in your book writing journey, so you simply open it and work, instead of needing to learn a new tool from scratch.</p>
+        <footer>From the sample book that comes with the app</footer>
+      </blockquote>
+    </main>
+
+    <footer class="end">
+      <span>Alencar</span>
+      <a href="https://github.com/tiagocesar/alencar">GitHub</a>
+      <a href="https://github.com/tiagocesar/alencar/releases/">All versions</a>
+    </footer>
+
+    <script>
+      // The page takes the theme of the app that the visitor picks.
+      const root = document.documentElement;
+      const themes = document.querySelector(".themes");
+      themes.hidden = false;
+      themes.elements[root.dataset.theme === "dark" ? 2 : 0].checked = true;
+      themes.addEventListener("change", (event) => (root.dataset.theme = event.target.value));
+    </script>
+  </body>
+</html>
