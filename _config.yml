@@ -1,0 +1,9 @@
+# GitHub Pages builds the site with this. To see it on your machine: make preview
+url: https://tiagocesar.github.io
+baseurl: /alencar
+
+# Each language has its text in _data and its page in the folder of its path.
+# The first one is the default.
+languages: [en, pt-br]
+
+exclude: [Dockerfile, Makefile, README.md]

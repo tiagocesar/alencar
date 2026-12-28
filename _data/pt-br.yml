@@ -1,0 +1,92 @@
+# O texto do site em português do Brasil. As chaves são as mesmas dos outros
+# idiomas. O texto pode ter HTML e precisa ficar entre aspas.
+
+code: "pt-BR"
+locale: "pt_BR"
+name: "Português"
+path: "/pt-br/"
+
+meta:
+  title: "Alencar, um app simples para escrever livros no Mac"
+  description: "O Alencar é um app simples de macOS para escrever livros. Um arquivo para o seu texto, uma estrutura feita com os seus títulos, um modo de foco e um PDF que se lê como um livro."
+  share: "Um app simples para escrever livros no Mac."
+  share_image: "A janela do Alencar, com um romance e a sua estrutura."
+
+nav:
+  label: "Página"
+  writing: "Escrita"
+  files: "Seus arquivos"
+  download: "Baixar"
+
+download_button: "Baixar para Mac"
+
+hero:
+  title: "Um app simples para escrever livros no Mac"
+  text: "Abra e escreva. O livro inteiro é um único arquivo. Os títulos permitem que você navegue por ele, e tudo é salvo enquanto você digita."
+  needs: "Versão de pré-lançamento; macOS 13 ou posterior em Macs com chip Apple"
+
+editor:
+  label: "O editor"
+  image_light: "O Alencar com um romance aberto: os arquivos do livro à esquerda, o texto no meio e a estrutura de partes, capítulos e cenas à direita."
+  image_sepia: "A mesma janela no tema sépia."
+  image_dark: "A mesma janela no tema escuro."
+  theme: "Tema"
+  light: "Claro"
+  sepia: "Sépia"
+  dark: "Escuro"
+
+# O romance dos exemplos, o mesmo das capturas de tela.
+book:
+  title: "A Página 41"
+  files: ["Manuscrito", "Personagens", "Lugares", "Pontas soltas"]
+  headings: ["A costa", "O último barco", "O que ela levava", "Meia hora"]
+  she_saw: "Ela viu"
+  things: ["a luz", "a porta", "o mar", "a casa"]
+
+outline:
+  title: "Títulos viram a estrutura"
+  text: "Comece uma linha com <code>#</code> e ela vira uma parte ou um capítulo. A estrutura acompanha o que você digita, e você pode usá-la para navegar pelo manuscrito."
+
+formatting:
+  title: "Formatação linha a linha"
+  text: "Escreva <code>*itálico*</code> ou <code>**negrito**</code>. Os símbolos só aparecem na linha em que você está trabalhando. Ao sair dela, você vê o resultado formatado."
+
+structure:
+  title: "Nenhuma estrutura imposta"
+  text: "O Alencar só precisa do seu manuscrito; os outros arquivos - personagens, lugares, pontas soltas - têm a estrutura que funcionar para você. Ou nenhuma."
+
+focus:
+  title: "Um parágrafo de cada vez"
+  text: "O modo de foco permite que você se concentre 100% no seu texto; ele escurece tudo, menos o parágrafo em que você está trabalhando."
+  image: "Modo de foco: uma tela cheia e escura com um parágrafo claro, e o texto ao redor apagado."
+
+reading:
+  title: "Visualização em tempo real e exportação"
+  text: "A visualização em tempo real mostra o seu texto em Literata, uma fonte feita para leituras longas. Exporte um PDF para compartilhar facilmente o seu manuscrito atual com amigos, com a família ou com quem edita o seu livro. Mais formatos em breve!"
+  image_view: "Modo de visualização no tema sépia, com o primeiro capítulo composto como em um livro impresso."
+  image_pdf: "Página 2 do PDF exportado."
+
+files:
+  title: "Seus livros são arquivos comuns"
+  text: "Cada livro é apenas uma pasta com arquivos Markdown (e um arquivo de configuração), que qualquer editor de texto abre. Você pode deixar de usar o Alencar e continuar com tudo o que escreveu. Ou até apontar outro editor para a mesma pasta em que o Alencar guarda os seus arquivos e trabalhar nela."
+  folder: "Um exemplo de pasta de livros"
+  points:
+    - title: "Salvos enquanto você digita"
+      text: "Nunca mais se preocupe em perder trabalho porque esqueceu de salvar."
+    - title: "No iCloud Drive"
+      text: "Seus livros são sincronizados entre os seus dispositivos Apple. Sem o iCloud Drive, eles ficam em Documentos, ou você pode escolher outra pasta."
+    - title: "Seus arquivos são sagrados"
+      text: "Se um arquivo mudar em outro Mac enquanto você digita, o seu texto vai para um segundo arquivo. Nenhum dos dois é substituído. Depois, você pode resolver as diferenças com calma."
+    - title: "Suporte nativo a backups"
+      text: "Você pode escolher um segundo lugar para guardar os seus livros; o Alencar mantém cópias deles ali automaticamente. Aponte para a sua pasta do Dropbox e tenha dois backups sem nenhum esforço."
+
+download:
+  title: "Baixe o Alencar"
+  text: "O Alencar está no início do desenvolvimento. Ele oferece suporte a português do Brasil e inglês, tanto na interface quanto no corretor ortográfico."
+  needs: "macOS 13 ou posterior; chip Apple (M1 ou mais novo)."
+
+quote:
+  text: "Quero que o Alencar seja uma ferramenta na sua jornada de escrever um livro, para que você simplesmente abra o app e trabalhe, em vez de precisar aprender uma nova ferramenta do zero."
+  author: "Tiago C, autor"
+
+all_versions: "Todas as versões"

@@ -1,0 +1,177 @@
+{%- comment -%} The page in every language. The text is in _data, in the file of page.lang. {%- endcomment -%}
+{%- assign t = site.data[page.lang] -%}
+{%- assign default = site.data[site.languages.first] -%}
+{%- assign releases = "https://github.com/tiagocesar/alencar/releases/" -%}
+{%- capture shots -%}{{ "/assets/screenshots/" | append: page.lang | relative_url }}{%- endcapture -%}
+<!doctype html>
+<html lang="{{ t.code }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ t.meta.title }}</title>
+    <meta name="description" content="{{ t.meta.description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alencar" />
+    <meta property="og:description" content="{{ t.meta.share }}" />
+    <meta property="og:url" content="{{ t.path | absolute_url }}" />
+    <meta property="og:locale" content="{{ t.locale }}" />
+    {%- for lang in site.languages %}{% unless lang == page.lang %}
+    <meta property="og:locale:alternate" content="{{ site.data[lang].locale }}" />
+    {%- endunless %}{% endfor %}
+    <meta property="og:image" content="{{ "/assets/share-" | append: page.lang | append: ".jpg" | absolute_url }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ t.meta.share_image }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="{{ t.path | absolute_url }}" />
+    {%- for lang in site.languages %}
+    <link rel="alternate" hreflang="{{ site.data[lang].code }}" href="{{ site.data[lang].path | absolute_url }}" />
+    {%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ default.path | absolute_url }}" />
+    <link rel="icon" href="{{ "/assets/icon.svg" | relative_url }}" type="image/svg+xml" />
+    <link rel="preload" href="{{ "/assets/fonts/recursive.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{ "/style.css" | relative_url }}" />
+    <script>
+      // Follows the system until the visitor chooses, like the app. Without
+      // JavaScript, the page is light.
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="name" href="#start"><img src="{{ "/assets/icon.svg" | relative_url }}" alt="" width="40" height="40" />Alencar</a>
+      <nav aria-label="{{ t.nav.label }}">
+        <a href="#writing">{{ t.nav.writing }}</a>
+        <a href="#files">{{ t.nav.files }}</a>
+        <a href="#download">{{ t.nav.download }}</a>
+      </nav>
+      {%- for lang in site.languages %}{% unless lang == page.lang %}{% assign other = site.data[lang] %}
+      <a class="lang" href="{{ other.path | relative_url }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.name }}</a>
+      {%- endunless %}{% endfor %}
+    </header>
+
+    <main id="start">
+      <section class="hero">
+        <h1><span class="marker" aria-hidden="true"># </span>{{ t.hero.title }}<span class="caret" aria-hidden="true"></span></h1>
+        <p>{{ t.hero.text }}</p>
+        <div class="get">
+          <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
+          <span>{{ t.hero.needs }}</span>
+        </div>
+      </section>
+
+      <section class="window" aria-label="{{ t.editor.label }}">
+        <div class="shots">
+          <img class="light" src="{{ shots }}/editor-light.webp" width="2480" height="1550" alt="{{ t.editor.image_light }}" />
+          <img class="sepia" src="{{ shots }}/editor-sepia.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_sepia }}" />
+          <img class="dark" src="{{ shots }}/editor-dark.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_dark }}" />
+        </div>
+        <fieldset class="themes" hidden>
+          <legend>{{ t.editor.theme }}</legend>
+          <label><input type="radio" name="theme" value="light" /><span>{{ t.editor.light }}</span></label>
+          <label><input type="radio" name="theme" value="sepia" /><span>{{ t.editor.sepia }}</span></label>
+          <label><input type="radio" name="theme" value="dark" /><span>{{ t.editor.dark }}</span></label>
+        </fieldset>
+      </section>
+
+      <section class="points" id="writing">
+        <div>
+          <div class="sample" aria-hidden="true">
+            <div><span class="marker"># </span>{{ t.book.headings[0] }}</div>
+            <div class="level-2"><span class="marker">## </span>{{ t.book.headings[1] }}</div>
+            <div class="level-3 current"><span class="marker">### </span>{{ t.book.headings[2] }}</div>
+            <div class="level-2"><span class="marker">## </span>{{ t.book.headings[3] }}</div>
+          </div>
+          <h2>{{ t.outline.title }}</h2>
+          <p>{{ t.outline.text }}</p>
+        </div>
+        <div>
+          <div class="sample" aria-hidden="true">
+            <div>{{ t.book.she_saw }} {{ t.book.things[0] }}</div>
+            <div>{{ t.book.she_saw }} <i>{{ t.book.things[1] }}</i></div>
+            <div class="current">{{ t.book.she_saw }} <span class="marker">*</span><i>{{ t.book.things[2] }}</i><span class="marker">*</span><span class="caret"></span></div>
+            <div>{{ t.book.she_saw }} <b>{{ t.book.things[3] }}</b></div>
+          </div>
+          <h2>{{ t.formatting.title }}</h2>
+          <p>{{ t.formatting.text }}</p>
+        </div>
+        <div>
+          <div class="sample" aria-hidden="true">
+            <div class="current">{{ t.book.files[0] }}</div>
+            <div>{{ t.book.files[1] }}</div>
+            <div>{{ t.book.files[2] }}</div>
+            <div>{{ t.book.files[3] }}</div>
+          </div>
+          <h2>{{ t.structure.title }}</h2>
+          <p>{{ t.structure.text }}</p>
+        </div>
+      </section>
+
+      <section class="focus">
+        <div class="text">
+          <h2>{{ t.focus.title }}</h2>
+          <p>{{ t.focus.text }}</p>
+        </div>
+        <img src="{{ shots }}/focus-mode.webp" width="2940" height="1846" loading="lazy" alt="{{ t.focus.image }}" />
+      </section>
+
+      <section class="reading">
+        <div class="text">
+          <h2>{{ t.reading.title }}</h2>
+          <p>{{ t.reading.text }}</p>
+        </div>
+        <div class="pages">
+          <img class="view" src="{{ shots }}/view-mode.webp" width="2000" height="1250" loading="lazy" alt="{{ t.reading.image_view }}" />
+          <img class="pdf" src="{{ shots }}/pdf-page.webp" width="999" height="1414" loading="lazy" alt="{{ t.reading.image_pdf }}" />
+        </div>
+      </section>
+
+      <section class="files" id="files">
+        <div class="text">
+          <h2>{{ t.files.title }}</h2>
+          <p>{{ t.files.text }}</p>
+          <pre aria-label="{{ t.files.folder }}">Alencar
+└ {{ t.book.title }}
+  ├ {{ t.book.files[0] }}.md
+  ├ {{ t.book.files[1] }}.md
+  ├ {{ t.book.files[2] }}.md
+  └ {{ t.book.files[3] }}.md</pre>
+        </div>
+        <dl>
+          {%- for point in t.files.points %}
+          <dt>{{ point.title }}</dt>
+          <dd>{{ point.text }}</dd>
+          {%- endfor %}
+        </dl>
+      </section>
+
+      <section class="download" id="download">
+        <div class="text">
+          <h2>{{ t.download.title }}</h2>
+          <p>{{ t.download.text }}</p>
+          <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
+          <p class="needs">{{ t.download.needs }}</p>
+        </div>
+      </section>
+
+      <blockquote>
+        <p>{{ t.quote.text }}</p>
+        <footer>{{ t.quote.author }}</footer>
+      </blockquote>
+    </main>
+
+    <footer class="end">
+      <span>Alencar</span>
+      <a href="{{ releases }}">{{ t.all_versions }}</a>
+    </footer>
+
+    <script>
+      // The page takes the theme of the app that the visitor picks.
+      const root = document.documentElement;
+      const themes = document.querySelector(".themes");
+      themes.hidden = false;
+      themes.elements[root.dataset.theme === "dark" ? 2 : 0].checked = true;
+      themes.addEventListener("change", (event) => (root.dataset.theme = event.target.value));
+    </script>
+  </body>
+</html>
