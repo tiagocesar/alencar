@@ -254,6 +254,32 @@ kbd {
   margin-top: 28px;
 }
 
+/* The first download button is a sunset, in every theme: indigo, magenta and
+   orange, with a little grain. The plain color is for browsers that do not know
+   gradients in oklch. */
+.get .button {
+  padding: 20px 38px;
+  border-radius: 14px;
+  background: #b0125f;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 100% 0, #e8542a, transparent 48%),
+    radial-gradient(circle at 0 100%, #1c1f8f, transparent 55%),
+    linear-gradient(100deg in oklch, #4a1590, #b0125f 60%, #c8321f);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 10px 28px -10px rgb(190 30 90 / 0.8);
+  color: #fff8ea;
+  font-size: 19px;
+  font-weight: 750;
+  transition: transform 0.3s;
+}
+
+.get .button:hover {
+  filter: saturate(1.15) brightness(1.06);
+  transform: translateY(-1px);
+}
+
 .get span {
   color: var(--muted);
   font-size: 16px;
@@ -635,5 +661,9 @@ blockquote footer {
 
   .caret {
     animation: none;
+  }
+
+  .get .button {
+    transition: none;
   }
 }
