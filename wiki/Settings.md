@@ -1,5 +1,7 @@
 Press <kbd>⌘ ,</kbd> or click the last icon of the top bar. Every change applies at once, so you can see the result in the main window.
 
+<img src="images/settings.png" alt="The settings window, with the language, font, text size, margins, spelling, theme, outline, books folder and backup" width="520">
+
 | Setting | What it does |
 |---|---|
 | Language | The language of the app, English or Brazilian Portuguese. The language of each book is in its own settings. |
@@ -14,6 +16,12 @@ Press <kbd>⌘ ,</kbd> or click the last icon of the top bar. Every change appli
 | Backup | Keeps [a second copy](Saving-and-backup#backup) of your books. |
 
 None of these changes the PDF.
+
+## Themes
+
+| Light | Sepia | Dark |
+|---|---|---|
+| ![The light theme](https://tiagocesar.com/alencar/assets/screenshots/en/editor-light.webp) | ![The sepia theme](https://tiagocesar.com/alencar/assets/screenshots/en/editor-sepia.webp) | ![The dark theme](https://tiagocesar.com/alencar/assets/screenshots/en/editor-dark.webp) |
 
 ## Move your books to another place
 

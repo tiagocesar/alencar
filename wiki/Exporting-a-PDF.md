@@ -15,6 +15,8 @@ This depends on the headings you used:
 - **With all three levels** (`#`, `##` and `###`), each part has its own page and each chapter starts on a new one. Scenes continue on the same page.
 - **With one or two levels,** each `#` is a chapter and starts on a new page, and the other headings continue on the same page.
 
+<img src="images/new-pages.png" alt="Four pages of a PDF: the part The Coast alone on its page, the chapter The last boat with its two scenes on one page, and two more chapters, each on a new page" width="800">
+
 If the chapters don't start on a new page as you expected, check that the whole file uses the same structure. A single `###` can change how all the other headings are read.
 
 ## Page count

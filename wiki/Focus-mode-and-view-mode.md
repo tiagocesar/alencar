@@ -8,6 +8,8 @@ You can scroll to read another part of the text, and it goes back to your line w
 
 To leave, press Esc, or move the pointer to the upper right corner and click **Exit focus mode**. The panels come back as they were.
 
+<img src="images/exit-focus.png" alt="The button Exit focus mode, in the upper right corner of the screen" width="540">
+
 ## View mode
 
 Press <kbd>⇧ ⌘ R</kbd> to read your text as it looks in the PDF, with the same font, spacing and indents. The colors and the text size are still the ones you chose in the settings.
