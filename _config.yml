@@ -6,4 +6,4 @@ baseurl: /alencar
 # index.html, sends each visitor to one of them, or to the first one.
 languages: [en, pt-br]
 
-exclude: [Dockerfile, Makefile, README.md]
+exclude: [Dockerfile, Makefile, README.md, wiki]

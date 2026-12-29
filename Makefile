@@ -1,7 +1,8 @@
 IMAGE := alencar-site
 PORT := 4000
+WIKI := https://github.com/tiagocesar/alencar.wiki.git
 
-.PHONY: preview image clean
+.PHONY: preview image clean publish-wiki
 
 # Shows the site at http://localhost:4000/alencar/ and follows the changes to the
 # files, except _config.yml. Stop it with Ctrl+C. For another port: make preview PORT=4001
@@ -21,3 +22,17 @@ image:
 # Removes the image from Docker.
 clean:
 	docker image rm $(IMAGE)
+
+# Publishes the pages of wiki/ in the wiki on GitHub, which is a repository of its own.
+# The pages there become equal to the ones here, so change them only here.
+publish-wiki:
+	@folder=$$(mktemp -d) && \
+	git clone --quiet --bare "$(WIKI)" "$$folder" && \
+	wiki() { git --git-dir="$$folder" --work-tree=wiki -c core.excludesFile="$(CURDIR)/.gitignore" "$$@"; } && \
+	name=$$(git config user.name) && email=$$(git config user.email) && \
+	wiki add --all && \
+	if wiki diff --cached --quiet; then echo "The wiki is up to date."; exit 0; fi && \
+	wiki diff --cached --stat && \
+	printf "Publish these changes? [y/N] " && read answer && test "$$answer" = y && \
+	wiki -c user.name="$$name" -c user.email="$$email" commit --quiet --message "Update the wiki" && \
+	wiki push --quiet origin HEAD && echo "Published."

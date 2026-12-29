@@ -1,0 +1,45 @@
+Each book is a folder with Markdown files, and all books are together in one folder called `Alencar`. It is in iCloud Drive, or in Documents if iCloud Drive was not available when you first opened the app.
+
+```
+Alencar
+└ The Forty-First Page
+  ├ Manuscript.md
+  ├ Characters.md
+  ├ Places.md
+  └ Loose ends.md
+```
+
+These are ordinary files, so you can open them in any text editor, and you still have them if you stop using Alencar.
+
+## Books
+
+Click the name of the open book, above the files, to open another one, create a new one, change its settings, or show it in the Finder. You can also use <kbd>⌘ O</kbd> to choose a book and <kbd>⇧ ⌘ N</kbd> to create one.
+
+To rename or delete a book, do it in the Finder, where it is a normal folder.
+
+## The manuscript
+
+Each book has one file that is the manuscript, which is the text of the book itself. It has a book icon in the list of files, and only its words count for the word goal.
+
+When you create a book, Alencar makes this file for you. To use another one, right-click it and choose **Use as Manuscript**. If you rename or move the manuscript in the Finder, you have to choose it again, because the app doesn't try to guess which one it is.
+
+## Other files
+
+Press <kbd>⌘ N</kbd> to add a file for your characters, places, loose ends, or anything else. Alencar doesn't ask for any structure in them, so use whatever works for you, or only the manuscript if that is enough.
+
+- **To change the order,** drag the files up or down.
+- **To rename a file,** press F2, or right-click it and choose **Rename…**.
+- **To delete a file,** right-click it and choose **Move to Trash…**. It goes to the Trash of macOS, so you can still get it back.
+- **To group files in subfolders,** create the folders in the Finder, and they show in the list.
+
+## Bring in a text you already have
+
+Press <kbd>⇧ ⌘ I</kbd> and choose one or more `.md` or `.txt` files. Alencar copies them into the open book, and the originals stay as they were.
+
+If your text is in Word, Pages or another app, export it as plain text (`.txt`) first. The italics and bold are lost that way, unless the app can export Markdown.
+
+After importing, right-click the file with your book and choose **Use as Manuscript**, and add `#` to the titles of the chapters so that they show in the outline.
+
+## Word goal
+
+Click the name of the book, choose **Book Settings…**, and type how many words you want the book to have. The top bar then shows how far you are, such as `1,234 of 80,000 words`, when the manuscript is open.
