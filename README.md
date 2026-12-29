@@ -6,7 +6,7 @@
 
 A simple macOS app for writing books.
 
-[Website](https://tiagocesar.com/alencar/en/) · [Site em português](https://tiagocesar.com/alencar/pt-br/) · [Download](https://github.com/tiagocesar/alencar/releases/)
+[Website](https://tiagocesar.com/alencar/en/) · [Site em português](https://tiagocesar.com/alencar/pt-br/) · [Download](https://github.com/tiagocesar/alencar/releases/latest)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en/editor-dark.webp">
@@ -43,7 +43,7 @@ You can also choose a second place for your books, such as your Dropbox folder, 
 
 You need macOS 13 or later, on a Mac with Apple silicon (M1 or newer).
 
-1. Download the `.dmg` file of the [latest version](https://github.com/tiagocesar/alencar/releases/).
+1. Download the `.dmg` file of the [latest version](https://github.com/tiagocesar/alencar/releases/latest).
 2. Open it, and drag Alencar to the Applications folder.
 3. Open Alencar. macOS will block it this first time, because the app is not notarized by Apple yet.
 4. Go to **System Settings > Privacy & Security**, scroll down to **Security**, and click **Open Anyway**. If you don't see the button, try to open Alencar again, since macOS only shows it for about an hour after each try.
