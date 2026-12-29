@@ -1,5 +1,5 @@
 # GitHub Pages builds the site with this. To see it on your machine: make preview
-url: https://tiagocesar.github.io
+url: https://tiagocesar.com
 baseurl: /alencar
 
 # Each language has its text in _data and a small page here. The page at the root,
