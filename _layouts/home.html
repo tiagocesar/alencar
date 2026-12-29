@@ -161,7 +161,24 @@
       const themes = document.querySelector(".themes");
       themes.hidden = false;
       themes.elements[root.dataset.theme === "dark" ? 2 : 0].checked = true;
-      themes.addEventListener("change", (event) => (root.dataset.theme = event.target.value));
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      themes.addEventListener("change", (event) => {
+        const change = () => (root.dataset.theme = event.target.value);
+        if (!document.startViewTransition || calm.matches) return change();
+        const button = event.target.getBoundingClientRect();
+        root.style.setProperty("--x", `${button.x + button.width / 2}px`);
+        root.style.setProperty("--y", `${button.y + button.height / 2}px`);
+        document.startViewTransition(change);
+      });
+
+      // The light on the boxes follows the pointer.
+      for (const box of document.querySelectorAll(".points > div")) {
+        box.addEventListener("pointermove", (event) => {
+          const { x, y } = box.getBoundingClientRect();
+          box.style.setProperty("--x", `${event.clientX - x}px`);
+          box.style.setProperty("--y", `${event.clientY - y}px`);
+        });
+      }
     </script>
   </body>
 </html>

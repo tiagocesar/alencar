@@ -22,7 +22,8 @@
 }
 
 /* The colors are those of the themes of the app. A section with its own class
-   always has that theme, whatever the page has. */
+   always has that theme, whatever the page has. The three colors of the sunset are
+   for text and lines, so each theme has them in a shade that is easy to read. */
 :root,
 [data-theme="light"] {
   color-scheme: light;
@@ -32,6 +33,10 @@
   --hover: #ebe6dc;
   --text: #24211d;
   --muted: #6f685e;
+  --one: #4a1590;
+  --two: #b0125f;
+  --three: #b8400e;
+  --glow: 0.3;
 }
 
 [data-theme="sepia"],
@@ -43,6 +48,10 @@
   --hover: #dfd2b4;
   --text: #43321f;
   --muted: #6f5c3f;
+  --one: #4a1590;
+  --two: #b0125f;
+  --three: #b8400e;
+  --glow: 0.34;
 }
 
 [data-theme="dark"],
@@ -54,6 +63,19 @@
   --hover: #2a2825;
   --text: #dcd6cb;
   --muted: #9b9487;
+  --one: #a79bff;
+  --two: #ff7ab2;
+  --three: #ff9d57;
+  --glow: 0.5;
+}
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: #b0125f;
+  color: #fff8ea;
 }
 
 * {
@@ -180,7 +202,19 @@ kbd {
   gap: 0 24px;
   padding: 11px var(--gutter);
   border-bottom: 1px solid var(--border);
-  background: var(--background);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* How far down the page is. Only browsers with animations that follow the scroll show it. */
+.top::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--one), var(--two), var(--three));
+  transform: scaleX(0);
+  transform-origin: 0 0;
 }
 
 .name {
@@ -235,6 +269,51 @@ kbd {
   text-decoration: underline;
 }
 
+/* A sunset behind the title and the window, which moves slowly. */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -80px 0 auto;
+  height: 1000px;
+  background:
+    radial-gradient(38% 46% at 82% 24%, #e8542a, transparent),
+    radial-gradient(44% 50% at 56% 46%, #b0125f, transparent),
+    radial-gradient(42% 52% at 16% 62%, #3b2bbd, transparent);
+  background-size: 130% 130%;
+  opacity: var(--glow);
+  mask-image: linear-gradient(#000 45%, transparent);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0 0, 30% 0, 0 40%;
+  }
+
+  to {
+    background-position: 90% 60%, 80% 70%, 70% 0;
+  }
+}
+
+.hero h1 {
+  width: fit-content;
+  padding-bottom: 0.08em;
+  background: linear-gradient(100deg, var(--one), var(--two) 40%, var(--three) 80%);
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .marker,
+.hero .caret {
+  color: var(--three);
+}
+
 .hero {
   padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(32px, 4vw, 52px);
 }
@@ -283,7 +362,7 @@ kbd {
   border-radius: 14px;
   background: #b0125f;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    var(--grain),
     radial-gradient(circle at 100% 0, #e8542a, transparent 48%),
     radial-gradient(circle at 0 100%, #1c1f8f, transparent 55%),
     linear-gradient(100deg in oklch, #4a1590, #b0125f 60%, #c8321f);
@@ -302,7 +381,7 @@ kbd {
 }
 
 .get span {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--text) 75%, var(--muted));
   font-size: 16px;
 }
 
@@ -318,7 +397,8 @@ kbd {
   border-radius: 1.1% / 1.76%;
   box-shadow:
     0 0 0 1px var(--border),
-    0 24px 60px -20px rgb(40 25 5 / 0.35);
+    0 24px 60px -20px rgb(40 25 5 / 0.35),
+    0 30px 120px -30px rgb(176 18 95 / 0.55);
 }
 
 :root:not([data-theme]) .light,
@@ -372,7 +452,8 @@ kbd {
 }
 
 .themes :checked + span {
-  background: var(--hover);
+  background: linear-gradient(100deg, #4a1590, #b0125f);
+  color: #fff8ea;
   font-weight: 700;
 }
 
@@ -390,10 +471,50 @@ kbd {
 }
 
 .points > div {
+  --color: var(--one);
+  position: relative;
   padding-bottom: 26px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--color) 35%, var(--border));
   border-radius: 14px;
+  background: var(--background);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s;
+}
+
+.points > div:nth-child(2) {
+  --color: var(--two);
+}
+
+.points > div:nth-child(3) {
+  --color: var(--three);
+}
+
+/* A light under the pointer. The script at the end of the page sets where it is. */
+.points > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px at var(--x, 50%) var(--y, 0), var(--color), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.points > div:hover {
+  box-shadow: 0 22px 44px -22px var(--color);
+  translate: 0 -4px;
+}
+
+.points > div:hover::after {
+  opacity: 0.16;
+}
+
+.points h2,
+.points .marker {
+  color: var(--color);
+  opacity: 1;
 }
 
 .points h2 {
@@ -429,7 +550,7 @@ kbd {
 }
 
 .sample .current {
-  background: var(--hover);
+  background: color-mix(in srgb, var(--color) 16%, var(--panel));
   font-weight: 650;
 }
 
@@ -458,6 +579,10 @@ kbd {
   mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
 }
 
+.focus h2 {
+  color: var(--three);
+}
+
 [data-theme="dark"] .focus {
   border-top: 1px solid var(--border);
 }
@@ -468,6 +593,10 @@ kbd {
   padding: clamp(64px, 8vw, 112px) var(--gutter);
   background: var(--background);
   color: var(--text);
+}
+
+.reading h2 {
+  color: var(--two);
 }
 
 .pages {
@@ -519,12 +648,29 @@ kbd {
   line-height: 1.6;
 }
 
+.files h2 {
+  color: var(--one);
+}
+
 .files dt {
+  --color: var(--one);
+  padding-left: 14px;
+  border-left: 4px solid var(--color);
+  border-radius: 2px;
+  color: var(--color);
   font-weight: 700;
 }
 
+.files dt:nth-of-type(2) {
+  --color: var(--two);
+}
+
+.files dt:nth-of-type(3) {
+  --color: var(--three);
+}
+
 .files dd {
-  margin: 4px 0 24px;
+  margin: 4px 0 24px 18px;
 }
 
 .files dd:last-child {
@@ -538,11 +684,31 @@ kbd {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 64px clamp(36px, 7vw, 96px);
   padding: clamp(64px, 8vw, 112px) var(--gutter);
-  background: var(--panel);
+  background: #8a1260;
+  background:
+    var(--grain),
+    radial-gradient(circle at 100% 0, #b83a14, transparent 45%),
+    radial-gradient(circle at 0 100%, #1c1f8f, transparent 55%),
+    linear-gradient(100deg in oklch, #3f1285, #9c1058 60%, #a82a1a);
+  color: #fff8ea;
 }
 
 .download .button {
   margin-top: 24px;
+  background: #fff8ea;
+  color: #3f1285;
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s;
+}
+
+.download .button:hover {
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6);
+  translate: 0 -2px;
+}
+
+.download .needs {
+  color: #f3dcdc;
 }
 
 .needs {
@@ -556,7 +722,11 @@ blockquote {
 }
 
 blockquote p {
+  width: fit-content;
   max-width: 30em;
+  background: linear-gradient(100deg, var(--one), var(--two) 55%, var(--three));
+  background-clip: text;
+  color: transparent;
   font-size: clamp(22px, 2.6vw, 30px);
   font-style: italic;
   line-height: 1.45;
@@ -669,11 +839,91 @@ blockquote footer {
     scroll-behavior: auto;
   }
 
-  .caret {
+  .caret,
+  main::before {
     animation: none;
   }
 
   .get .button {
     transition: none;
+  }
+}
+
+/* Things that move with the scroll, in the browsers that can do it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .top::after {
+      animation: progress linear both;
+      animation-timeline: scroll();
+    }
+
+    .points > div {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .pages .pdf {
+      animation: swing linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
+    .shots {
+      animation: lean linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: translate(18%, 14%) rotate(9deg);
+  }
+
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes lean {
+  from {
+    transform: perspective(1400px) rotateX(14deg) scale(0.95);
+  }
+}
+
+/* A new theme opens like a circle, from the button of the visitor. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: reveal 0.7s ease-in-out;
+  mix-blend-mode: normal;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--x) var(--y));
   }
 }
