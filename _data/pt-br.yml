@@ -18,6 +18,7 @@ nav:
   writing: "Escrita"
   files: "Seus arquivos"
   download: "Baixar"
+  guide: "Guia"
 
 download_button: "Baixar para Mac"
 
@@ -85,6 +86,12 @@ download:
   title: "Baixe o Alencar"
   text: "O Alencar está no início do desenvolvimento. Ele oferece suporte a português do Brasil e inglês, tanto na interface quanto no corretor ortográfico."
   needs: "macOS 13 ou posterior; chip Apple (M1 ou mais novo)."
+
+# O guia é a wiki do GitHub, por enquanto só em inglês.
+guide:
+  title: "Leia o guia"
+  text: "Você pode simplesmente abrir o Alencar e escrever, e o guia está lá para quando quiser saber como algo funciona. Por enquanto, ele está só em inglês."
+  button: "Abrir o guia"
 
 quote:
   text: "Quero que o Alencar seja uma ferramenta na sua jornada de escrever um livro, para que você simplesmente abra o app e trabalhe, em vez de precisar aprender uma nova ferramenta do zero."

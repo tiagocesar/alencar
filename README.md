@@ -6,7 +6,7 @@
 
 A simple macOS app for writing books.
 
-[Website](https://tiagocesar.com/alencar/en/) · [Site em português](https://tiagocesar.com/alencar/pt-br/) · [Download](https://github.com/tiagocesar/alencar/releases/latest)
+[Website](https://tiagocesar.com/alencar/en/) · [Site em português](https://tiagocesar.com/alencar/pt-br/) · [Guide](https://github.com/tiagocesar/alencar/wiki) · [Download](https://github.com/tiagocesar/alencar/releases/latest)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en/editor-dark.webp">
@@ -91,6 +91,10 @@ Alencar is opinionated with regards to headings, so for consistency, use either 
 | View mode | <kbd>⇧ ⌘ R</kbd> |
 | Export PDF | <kbd>⇧ ⌘ E</kbd> |
 | Settings | <kbd>⌘ ,</kbd> |
+
+## Guide
+
+You can just open Alencar and write, but if you want to know how something works, or what else the app can do, there is a guide in the [wiki](https://github.com/tiagocesar/alencar/wiki). It starts with [your first book](https://github.com/tiagocesar/alencar/wiki/Getting-started), and explains things like [how to import a text you already have](https://github.com/tiagocesar/alencar/wiki/Books-and-files#bring-in-a-text-you-already-have), [where new pages start in the PDF](https://github.com/tiagocesar/alencar/wiki/Exporting-a-PDF#where-a-new-page-starts) and [how to get an older version back](https://github.com/tiagocesar/alencar/wiki/Saving-and-backup#get-an-older-version-back). There is also a page for [when something doesn't work](https://github.com/tiagocesar/alencar/wiki/Troubleshooting).
 
 ## Feedback
 

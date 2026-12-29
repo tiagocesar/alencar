@@ -18,6 +18,7 @@ nav:
   writing: "Writing"
   files: "Your files"
   download: "Download"
+  guide: "Guide"
 
 download_button: "Download for Mac"
 
@@ -85,6 +86,12 @@ download:
   title: "Get Alencar"
   text: "Alencar is in early development. It supports English and Brazilian Portuguese, both for the interface and the spell checker."
   needs: "macOS 13 or later; Apple silicon (M1 or newer)."
+
+# The guide is the wiki on GitHub.
+guide:
+  title: "Read the guide"
+  text: "You can just open Alencar and write, and the guide is there for when you want to know how something works, or what else the app can do."
+  button: "Open the guide"
 
 quote:
   text: "I want Alencar to be a tool in your book writing journey, so you simply open it and work, instead of needing to learn a new tool from scratch."

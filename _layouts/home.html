@@ -1,6 +1,7 @@
 {%- comment -%} The page in every language. The text is in _data, in the file of page.lang. {%- endcomment -%}
 {%- assign t = site.data[page.lang] -%}
 {%- assign releases = "https://github.com/tiagocesar/alencar/releases/" -%}
+{%- assign wiki = "https://github.com/tiagocesar/alencar/wiki" -%}
 {%- capture shots -%}{{ "/assets/screenshots/" | append: page.lang | relative_url }}{%- endcapture -%}
 <!doctype html>
 <html lang="{{ t.code }}">
@@ -24,6 +25,7 @@
         <a href="#writing">{{ t.nav.writing }}</a>
         <a href="#files">{{ t.nav.files }}</a>
         <a href="#download">{{ t.nav.download }}</a>
+        <a href="#guide">{{ t.nav.guide }}</a>
       </nav>
       <nav class="languages" aria-label="{{ t.nav.languages }}">
         {%- for lang in site.languages %}{% assign each = site.data[lang] %}
@@ -134,6 +136,11 @@
           <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
           <p class="needs">{{ t.download.needs }}</p>
         </div>
+        <div class="text" id="guide">
+          <h2>{{ t.guide.title }}</h2>
+          <p>{{ t.guide.text }}</p>
+          <a class="button" href="{{ wiki }}" hreflang="en" target="_blank" rel="noopener">{{ t.guide.button }}</a>
+        </div>
       </section>
 
       <blockquote>
@@ -144,6 +151,7 @@
 
     <footer class="end">
       <span>Alencar</span>
+      <a href="{{ wiki }}" hreflang="en">{{ t.nav.guide }}</a>
       <a href="{{ releases }}">{{ t.all_versions }}</a>
     </footer>
 
