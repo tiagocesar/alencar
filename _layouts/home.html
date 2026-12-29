@@ -3,6 +3,7 @@
 {%- assign releases = "https://github.com/tiagocesar/alencar/releases/" -%}
 {%- assign wiki = "https://github.com/tiagocesar/alencar/wiki" -%}
 {%- capture shots -%}{{ "/assets/screenshots/" | append: page.lang | relative_url }}{%- endcapture -%}
+{%- assign volumes = "reading,outline,formatting,structure,focus,files" | split: "," -%}
 <!doctype html>
 <html lang="{{ t.code }}">
   <head>
@@ -10,20 +11,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {% include about.html %}
     <link rel="icon" href="{{ "/assets/icon.svg" | relative_url }}" type="image/svg+xml" />
+    <link rel="preload" href="{{ "/assets/fonts/literata.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="{{ "/assets/fonts/recursive.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{ "/style.css" | relative_url }}" />
     <script>
+      const root = document.documentElement;
       // Follows the system until the visitor chooses, like the app. Without
       // JavaScript, the page is light.
-      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      // With enough room, all books stand on one shelf, and one is out at a time.
+      // Without it, or without JavaScript, they are one below the other.
+      const room = matchMedia("(min-width: 1180px) and (min-height: 700px)");
+      const arrange = () => root.classList.toggle("on-shelf", room.matches);
+      room.addEventListener("change", arrange);
+      arrange();
     </script>
   </head>
   <body>
     <header class="top">
-      <a class="name" href="#start"><img src="{{ "/assets/icon.svg" | relative_url }}" alt="" width="40" height="40" />Alencar</a>
+      <a class="name" href="#start"><img src="{{ "/assets/icon.svg" | relative_url }}" alt="" width="42" height="42" />Alencar</a>
       <nav class="sections" aria-label="{{ t.nav.label }}">
-        <a href="#writing">{{ t.nav.writing }}</a>
-        <a href="#files">{{ t.nav.files }}</a>
         <a href="#download">{{ t.nav.download }}</a>
         <a href="#guide">{{ t.nav.guide }}</a>
       </nav>
@@ -34,112 +41,145 @@
       </nav>
     </header>
 
-    <main id="start">
-      <section class="hero">
-        <h1><span class="marker" aria-hidden="true"># </span>{{ t.hero.title }}<span class="caret" aria-hidden="true"></span></h1>
-        <p>{{ t.hero.text }}</p>
-        <div class="get">
-          <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
-          <span>{{ t.hero.needs }}</span>
-        </div>
-      </section>
+    <main>
+      <div class="library">
+        <div class="stage">
+          <a class="skip" href="#more">{{ t.nav.skip }}</a>
+          <div class="shelf">
+            <section class="volume start open" id="start">
+              <div class="book">
+                <div class="cover">{% include covers/start.svg %}<h1>{{ t.hero.title }}</h1></div>
+                <div class="text">
+                  <p>{{ t.hero.text }}</p>
+                  <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
+                  <p class="needs">{{ t.hero.needs }}</p>
+                </div>
+              </div>
+            </section>
 
-      <section class="window" aria-label="{{ t.editor.label }}">
-        <div class="shots">
-          <img class="light" src="{{ shots }}/editor-light.webp" width="2480" height="1550" alt="{{ t.editor.image_light }}" />
-          <img class="sepia" src="{{ shots }}/editor-sepia.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_sepia }}" />
-          <img class="dark" src="{{ shots }}/editor-dark.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_dark }}" />
-        </div>
-        <fieldset class="themes" hidden>
-          <legend>{{ t.editor.theme }}</legend>
-          <label><input type="radio" name="theme" value="light" /><span>{{ t.editor.light }}</span></label>
-          <label><input type="radio" name="theme" value="sepia" /><span>{{ t.editor.sepia }}</span></label>
-          <label><input type="radio" name="theme" value="dark" /><span>{{ t.editor.dark }}</span></label>
-        </fieldset>
-      </section>
+            <nav class="spines" aria-label="{{ t.nav.writing }}">
+              <a class="spine start" href="#start" aria-current="true"><span>Alencar</span></a>
+              {%- for volume in volumes %}
+              <a class="spine {{ volume }}" href="#{{ volume }}"><span>{{ t[volume].title }}</span></a>
+              {%- endfor %}
+            </nav>
 
-      <section class="points" id="writing">
-        <div>
-          <div class="sample" aria-hidden="true">
-            <div><span class="marker"># </span>{{ t.book.headings[0] }}</div>
-            <div class="level-2"><span class="marker">## </span>{{ t.book.headings[1] }}</div>
-            <div class="level-3 current"><span class="marker">### </span>{{ t.book.headings[2] }}</div>
-            <div class="level-2"><span class="marker">## </span>{{ t.book.headings[3] }}</div>
-          </div>
-          <h2>{{ t.outline.title }}</h2>
-          <p>{{ t.outline.text }}</p>
-        </div>
-        <div>
-          <div class="sample" aria-hidden="true">
-            <div>{{ t.book.she_saw }} {{ t.book.things[0] }}</div>
-            <div>{{ t.book.she_saw }} <i>{{ t.book.things[1] }}</i></div>
-            <div class="current">{{ t.book.she_saw }} <span class="marker">*</span><i>{{ t.book.things[2] }}</i><span class="marker">*</span><span class="caret"></span></div>
-            <div>{{ t.book.she_saw }} <b>{{ t.book.things[3] }}</b></div>
-          </div>
-          <h2>{{ t.formatting.title }}</h2>
-          <p>{{ t.formatting.text }}</p>
-        </div>
-        <div>
-          <div class="sample" aria-hidden="true">
-            <div class="current">{{ t.book.files[0] }}</div>
-            <div>{{ t.book.files[1] }}</div>
-            <div>{{ t.book.files[2] }}</div>
-            <div>{{ t.book.files[3] }}</div>
-          </div>
-          <h2>{{ t.structure.title }}</h2>
-          <p>{{ t.structure.text }}</p>
-        </div>
-      </section>
+            <section class="volume reading" id="reading">
+              <div class="book">
+                <h2 class="unseen">{{ t.reading.title }}</h2>
+                <p class="unseen">{{ t.reading.text }}</p>
+                {%- capture spread %}
+                  <div class="title">{% include both.html text=t.reading.title %}</div>
+                  <div>{% include both.html text=t.reading.text %}</div>
+                {%- endcapture %}
+                <div class="side typing">
+                  <div aria-hidden="true">{{ spread }}</div>
+                  <img class="window" src="{{ shots }}/editor-dark.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_dark }}" />
+                </div>
+                <div class="side print">
+                  <div aria-hidden="true">{{ spread }}</div>
+                  <img class="window" src="{{ shots }}/view-mode.webp" width="2000" height="1250" loading="lazy" alt="{{ t.reading.image_view }}" />
+                  <img class="pdf" src="{{ shots }}/pdf-page.webp" width="999" height="1414" loading="lazy" alt="{{ t.reading.image_pdf }}" />
+                </div>
+                <svg class="cursor" aria-hidden="true"><use href="#serif" /><path d="M30 28V9999" /></svg>
+                <svg class="cursor foot" aria-hidden="true"><use href="#serif" /></svg>
+                <input type="range" min="0" max="100" value="50" aria-label="{{ t.reading.title }}" hidden />
+              </div>
+            </section>
 
-      <section class="focus">
-        <div class="text">
-          <h2>{{ t.focus.title }}</h2>
-          <p>{{ t.focus.text }}</p>
-        </div>
-        <img src="{{ shots }}/focus-mode.webp" width="2940" height="1846" loading="lazy" alt="{{ t.focus.image }}" />
-      </section>
+            <section class="volume outline" id="outline">
+              <div class="book">
+                <div class="cover">{% include covers/outline.svg %}<h2>{{ t.outline.title }}</h2></div>
+                <div class="text">
+                  <p>{{ t.outline.text }}</p>
+                  <div class="slip" aria-hidden="true">
+                    <div><b># </b>{{ t.book.headings[0] }}</div>
+                    <div class="level-2"><b>## </b>{{ t.book.headings[1] }}</div>
+                    <div class="level-3 current"><b>### </b>{{ t.book.headings[2] }}</div>
+                    <div class="level-2"><b>## </b>{{ t.book.headings[3] }}</div>
+                  </div>
+                </div>
+              </div>
+            </section>
 
-      <section class="reading">
-        <div class="text">
-          <h2>{{ t.reading.title }}</h2>
-          <p>{{ t.reading.text }}</p>
-        </div>
-        <div class="pages">
-          <img class="view" src="{{ shots }}/view-mode.webp" width="2000" height="1250" loading="lazy" alt="{{ t.reading.image_view }}" />
-          <img class="pdf" src="{{ shots }}/pdf-page.webp" width="999" height="1414" loading="lazy" alt="{{ t.reading.image_pdf }}" />
-        </div>
-      </section>
+            <section class="volume formatting" id="formatting">
+              <div class="book">
+                <div class="cover">{% include covers/formatting.svg %}<h2>{{ t.formatting.title }}</h2></div>
+                <div class="text">
+                  <p>{{ t.formatting.text }}</p>
+                  <div class="slip lines" aria-hidden="true">
+                    <div>{{ t.book.she_saw }} <b>**</b><strong>{{ t.book.things[0] }}</strong><b>**</b></div>
+                    <div>{{ t.book.she_saw }} <b>*</b><i>{{ t.book.things[1] }}</i><b>*</b></div>
+                    <div class="current">{{ t.book.she_saw }} <b>*</b><i>{{ t.book.things[2] }}</i><b>*</b></div>
+                    <div>{{ t.book.she_saw }} <b>**</b><strong>{{ t.book.things[3] }}</strong><b>**</b></div>
+                  </div>
+                </div>
+              </div>
+            </section>
 
-      <section class="files" id="files">
-        <div class="text">
-          <h2>{{ t.files.title }}</h2>
-          <p>{{ t.files.text }}</p>
-          <pre aria-label="{{ t.files.folder }}">Alencar
+            <section class="volume structure" id="structure">
+              <div class="book">
+                <div class="cover">{% include covers/structure.svg %}<h2>{{ t.structure.title }}</h2></div>
+                <div class="text">
+                  <p>{{ t.structure.text }}</p>
+                  <div class="notes" aria-hidden="true">
+                    {%- for file in t.book.files %}
+                    <div>{{ file }}</div>
+                    {%- endfor %}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="volume focus" id="focus">
+              <div class="book">
+                <div class="lit">
+                  <h2>{{ t.focus.title }}</h2>
+                  <p>{{ t.focus.text }}</p>
+                </div>
+                <img src="{{ shots }}/focus-mode.webp" width="2940" height="1846" loading="lazy" alt="{{ t.focus.image }}" />
+              </div>
+            </section>
+
+            <section class="volume files" id="files">
+              <div class="book">
+                <div class="cover">{% include covers/files.svg %}<h2>{{ t.files.title }}</h2></div>
+                <div class="text">
+                  <p>{{ t.files.text }}</p>
+                  <pre class="slip" aria-label="{{ t.files.folder }}">Alencar
 └ {{ t.book.title }}
   ├ {{ t.book.files[0] }}.md
   ├ {{ t.book.files[1] }}.md
   ├ {{ t.book.files[2] }}.md
   └ {{ t.book.files[3] }}.md</pre>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
-        <dl>
-          {%- for point in t.files.points %}
+      </div>
+
+      <dl class="points" id="more">
+        {%- for point in t.files.points %}
+        <div>
           <dt>{{ point.title }}</dt>
           <dd>{{ point.text }}</dd>
-          {%- endfor %}
-        </dl>
-      </section>
-
-      <section class="download" id="download">
-        <div class="text">
-          <h2>{{ t.download.title }}</h2>
-          <p>{{ t.download.text }}</p>
-          <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
-          <p class="needs">{{ t.download.needs }}</p>
         </div>
-        <div class="text" id="guide">
-          <h2>{{ t.guide.title }}</h2>
-          <p>{{ t.guide.text }}</p>
-          <a class="button" href="{{ wiki }}" hreflang="en" target="_blank" rel="noopener">{{ t.guide.button }}</a>
+        {%- endfor %}
+      </dl>
+
+      <section class="editor" aria-label="{{ t.editor.label }}">
+        <fieldset class="themes" hidden>
+          <legend class="unseen">{{ t.editor.theme }}</legend>
+          {%- assign themes = "light,sepia,dark" | split: "," %}
+          {%- for theme in themes %}
+          <label class="{{ theme }}"><input type="radio" name="theme" value="{{ theme }}" /><span>{{ t.editor[theme] }}</span></label>
+          {%- endfor %}
+        </fieldset>
+        <div class="shots">
+          <img class="light" src="{{ shots }}/editor-light.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_light }}" />
+          <img class="sepia" src="{{ shots }}/editor-sepia.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_sepia }}" />
+          <img class="dark" src="{{ shots }}/editor-dark.webp" width="2480" height="1550" loading="lazy" alt="{{ t.editor.image_dark }}" />
         </div>
       </section>
 
@@ -147,6 +187,20 @@
         <p>{{ t.quote.text }}</p>
         <footer>{{ t.quote.author }}</footer>
       </blockquote>
+
+      <div class="last">
+        <section class="download" id="download">
+          <h2>{{ t.download.title }}</h2>
+          <p>{{ t.download.text }}</p>
+          <a class="button" href="{{ releases }}">{{ t.download_button }}</a>
+          <p class="needs">{{ t.download.needs }}</p>
+        </section>
+        <section class="guide" id="guide">
+          <h2>{{ t.guide.title }}</h2>
+          <p>{{ t.guide.text }}</p>
+          <a class="button" href="{{ wiki }}" hreflang="en" target="_blank" rel="noopener">{{ t.guide.button }}</a>
+        </section>
+      </div>
     </main>
 
     <footer class="end">
@@ -155,30 +209,65 @@
       <a href="{{ releases }}">{{ t.all_versions }}</a>
     </footer>
 
+    <svg class="unseen" aria-hidden="true"><symbol id="serif" viewBox="0 0 60 60" width="60" height="60" overflow="visible"><path d="M5 6C21 6 30 12 30 30M55 6C39 6 30 12 30 30" /></symbol></svg>
+
     <script>
-      // The page takes the theme of the app that the visitor picks.
-      const root = document.documentElement;
-      const themes = document.querySelector(".themes");
-      themes.hidden = false;
-      themes.elements[root.dataset.theme === "dark" ? 2 : 0].checked = true;
-      const calm = matchMedia("(prefers-reduced-motion: reduce)");
-      themes.addEventListener("change", (event) => {
-        const change = () => (root.dataset.theme = event.target.value);
-        if (!document.startViewTransition || calm.matches) return change();
-        const button = event.target.getBoundingClientRect();
-        root.style.setProperty("--x", `${button.x + button.width / 2}px`);
-        root.style.setProperty("--y", `${button.y + button.height / 2}px`);
-        document.startViewTransition(change);
+      // The cursor between the manuscript and the printed page.
+      const spread = document.querySelector(".reading .book");
+      const seam = spread.querySelector("input");
+      const divide = (value) => {
+        seam.value = value;
+        spread.style.setProperty("--seam", `${seam.value}%`);
+      };
+      seam.hidden = false;
+      seam.addEventListener("input", () => divide(seam.value));
+      spread.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        const { left, width } = spread.getBoundingClientRect();
+        divide(((event.clientX - left) / width) * 100);
       });
 
-      // The light on the boxes follows the pointer.
-      for (const box of document.querySelectorAll(".points > div")) {
-        box.addEventListener("pointermove", (event) => {
-          const { x, y } = box.getBoundingClientRect();
-          box.style.setProperty("--x", `${event.clientX - x}px`);
-          box.style.setProperty("--y", `${event.clientY - y}px`);
-        });
-      }
+      // The shelf stays on the screen while the page scrolls, and the scroll takes
+      // out one book after the other. Each one has the same part of the way.
+      const library = document.querySelector(".library");
+      const spines = [...document.querySelectorAll(".spine")];
+      const books = spines.map((spine) => document.querySelector(spine.hash));
+      let out = 0;
+      const step = () => (library.offsetHeight - innerHeight) / (books.length - 0.5);
+      const follow = () => {
+        const next = Math.max(0, Math.min(books.length - 1, Math.round((scrollY - library.offsetTop) / step())));
+        if (!room.matches || next === out) return;
+        books[out].classList.remove("open");
+        spines[out].removeAttribute("aria-current");
+        out = next;
+        books[out].classList.add("open");
+        spines[out].setAttribute("aria-current", "true");
+        divide(books[out].id === "reading" ? 50 : 100);
+      };
+      const take = (index) => scrollTo(0, library.offsetTop + index * step());
+      addEventListener("scroll", follow, { passive: true });
+      // The pictures have to be there before their book comes out.
+      if (room.matches) for (const image of library.querySelectorAll("img")) image.loading = "eager";
+      room.addEventListener("change", () => divide(50));
+
+      // On the shelf, a link to a book takes it out instead of scrolling to it.
+      const find = (hash) => books.findIndex((book) => `#${book.id}` === hash);
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        const index = link ? find(link.hash) : -1;
+        if (!room.matches || index < 0) return;
+        event.preventDefault();
+        history.replaceState(null, "", link.hash);
+        take(index);
+      });
+      books.forEach((book, index) => book.addEventListener("focusin", () => room.matches && index !== out && take(index)));
+      if (room.matches && find(location.hash) > 0) addEventListener("load", () => take(find(location.hash)));
+
+      // The page takes the theme of the app that the visitor picks.
+      const themes = document.querySelector(".themes");
+      themes.hidden = false;
+      themes.querySelector(`[value="${root.dataset.theme}"]`).checked = true;
+      themes.addEventListener("change", (event) => (root.dataset.theme = event.target.value));
     </script>
   </body>
 </html>

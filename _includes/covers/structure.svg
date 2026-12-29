@@ -1,0 +1,6 @@
+<svg viewBox="0 0 400 590" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M40 300h170v220H40z" fill="#fbf1d8" transform="rotate(-9 120 400)" />
+  <path d="M190 270h150v200H190z" fill="#e8432b" transform="rotate(12 260 370)" />
+  <path d="M230 400h130v170H230z" fill="#ffc62b" transform="rotate(-24 300 480)" />
+  <path d="M110 440h120v160H110z" fill="#0e2a4a" transform="rotate(20 170 520)" />
+</svg>

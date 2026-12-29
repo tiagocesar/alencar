@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 590" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="200" cy="430" r="205" fill="#ff8f6b" />
+  <circle cx="200" cy="430" r="145" fill="#ffe08a" />
+  <path d="M200 490C150 440 60 435-20 460V620H200Z" fill="#fbf1d8" />
+  <path d="M200 490C250 440 340 435 420 460V620H200Z" fill="#fff" />
+  <path d="M162 292C186 292 200 302 200 326V506C200 530 186 540 162 540M238 292C214 292 200 302 200 326M200 506C200 530 214 540 238 540" fill="none" stroke="#15140f" stroke-width="21" stroke-linecap="round" />
+</svg>

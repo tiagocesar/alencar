@@ -21,61 +21,57 @@
   src: url("assets/fonts/literata-italic.woff2") format("woff2");
 }
 
-/* The colors are those of the themes of the app. A section with its own class
-   always has that theme, whatever the page has. The three colors of the sunset are
-   for text and lines, so each theme has them in a shade that is easy to read. */
+/* The inks of the covers are the same in every theme. The theme paints the room. */
+:root {
+  --ink: #15140f;
+  --cream: #fbf1d8;
+  --yellow: #ffc62b;
+  --red: #e8432b;
+  --night: #1a1a18;
+  --blue: #1537f2;
+  --writing: "Recursive", ui-monospace, monospace;
+  --reading: "Literata", Georgia, serif;
+  --bar: 74px;
+}
+
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --background: #fdfcfa;
-  --panel: #f5f2ec;
-  --border: #e3ddd2;
-  --hover: #ebe6dc;
-  --text: #24211d;
-  --muted: #6f685e;
-  --one: #4a1590;
-  --two: #b0125f;
-  --three: #b8400e;
-  --glow: 0.3;
+  --wall: #0b4a3c;
+  --shade: #06342a;
+  --board: #e8b04b;
+  --paper: #fffaf0;
+  --on-paper: #15140f;
+  --band: #b9d36a;
+  --on-band: #143d2c;
 }
 
-[data-theme="sepia"],
-.reading {
-  color-scheme: light;
-  --background: #f5ecd9;
-  --panel: #ece1c9;
-  --border: #d8caab;
-  --hover: #dfd2b4;
-  --text: #43321f;
-  --muted: #6f5c3f;
-  --one: #4a1590;
-  --two: #b0125f;
-  --three: #b8400e;
-  --glow: 0.34;
+[data-theme="sepia"] {
+  --wall: #6e2f1c;
+  --shade: #4d1e10;
+  --board: #d9a65a;
+  --paper: #f5ecd9;
+  --on-paper: #43321f;
+  --band: #e3c98c;
+  --on-band: #43290f;
 }
 
-[data-theme="dark"],
-.focus {
+[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1b1a18;
-  --panel: #151412;
-  --border: #302d29;
-  --hover: #2a2825;
-  --text: #dcd6cb;
-  --muted: #9b9487;
-  --one: #a79bff;
-  --two: #ff7ab2;
-  --three: #ff9d57;
-  --glow: 0.5;
+  --wall: #07241f;
+  --shade: #031512;
+  --board: #b27d35;
+  --paper: #10201d;
+  --on-paper: #f3e9d2;
+  --band: #1d4030;
+  --on-band: #d5ea94;
 }
 
-:root {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-}
-
-::selection {
-  background: #b0125f;
-  color: #fff8ea;
+/* How far across the open book the cursor is. As a percentage, it can move smoothly. */
+@property --seam {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
 }
 
 * {
@@ -83,19 +79,41 @@
   min-width: 0;
 }
 
-/* The bar at the top covers what is under it, so links stop below it. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: var(--bar);
 }
 
 body {
-  --gutter: max(20px, 5vw, (100vw - 1200px) / 2);
+  --gutter: max(20px, 5vw, (100vw - 1400px) / 2);
   margin: 0;
   overflow-x: clip;
-  background: var(--background);
-  color: var(--text);
-  font: 18px/1.6 "Literata", Georgia, serif;
+  background: var(--wall);
+  color: var(--cream);
+  font: 450 19px/1.5 var(--reading);
+  transition: background-color 0.4s;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+pre,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+.title {
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img {
@@ -109,322 +127,22 @@ a {
   text-underline-offset: 0.2em;
 }
 
+code {
+  font: 650 0.9em var(--writing);
+}
+
 :focus-visible {
-  outline: 3px solid #d98a2b;
-  outline-offset: 3px;
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
 }
 
-h1,
-h2,
-h3,
-.name,
-.button,
-code,
-kbd,
-pre {
-  font-family: "Recursive", ui-monospace, monospace;
-  font-variation-settings: "MONO" 0.5;
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
 }
 
-h1,
-h2,
-h3,
-p,
-dl,
-ol,
-pre {
-  margin: 0;
-}
-
-h1 {
-  max-width: 17em;
-  font-size: clamp(34px, 5.4vw, 60px);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-code,
-kbd {
-  padding: 0.1em 0.35em;
-  border-radius: 5px;
-  background: var(--hover);
-  font-size: 0.88em;
-}
-
-.text {
-  max-width: 34em;
-}
-
-.text > * + * {
-  margin-top: 16px;
-}
-
-.button {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 10px;
-  background: var(--text);
-  color: var(--background);
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.3;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: color-mix(in srgb, var(--text) 86%, var(--background));
-}
-
-/* Top */
-
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 24px;
-  padding: 11px var(--gutter);
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--background) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-}
-
-/* How far down the page is. Only browsers with animations that follow the scroll show it. */
-.top::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--one), var(--two), var(--three));
-  transform: scaleX(0);
-  transform-origin: 0 0;
-}
-
-.name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 19px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.sections {
-  display: flex;
-  gap: 24px;
-  margin-left: auto;
-  font-size: 16px;
-}
-
-.languages {
-  display: flex;
-  gap: 4px;
-}
-
-.languages a {
-  padding: 12px 6px;
-}
-
-.languages img {
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px var(--border);
-  opacity: 0.55;
-}
-
-.languages a:hover img {
-  opacity: 1;
-}
-
-/* The language of the page */
-.languages [aria-current] img {
-  box-shadow:
-    0 0 0 2px var(--background),
-    0 0 0 4px var(--text);
-  opacity: 1;
-}
-
-.sections a {
-  padding: 10px 0;
-  text-decoration: none;
-}
-
-.sections a:hover {
-  text-decoration: underline;
-}
-
-/* A sunset behind the title and the window, which moves slowly. */
-main {
-  position: relative;
-  isolation: isolate;
-}
-
-main::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -80px 0 auto;
-  height: 1000px;
-  background:
-    radial-gradient(38% 46% at 82% 24%, #e8542a, transparent),
-    radial-gradient(44% 50% at 56% 46%, #b0125f, transparent),
-    radial-gradient(42% 52% at 16% 62%, #3b2bbd, transparent);
-  background-size: 130% 130%;
-  opacity: var(--glow);
-  mask-image: linear-gradient(#000 45%, transparent);
-  animation: drift 24s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from {
-    background-position: 0 0, 30% 0, 0 40%;
-  }
-
-  to {
-    background-position: 90% 60%, 80% 70%, 70% 0;
-  }
-}
-
-.hero h1 {
-  width: fit-content;
-  padding-bottom: 0.08em;
-  background: linear-gradient(100deg, var(--one), var(--two) 40%, var(--three) 80%);
-  background-clip: text;
-  color: transparent;
-}
-
-.hero .marker,
-.hero .caret {
-  color: var(--three);
-}
-
-.hero {
-  padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(32px, 4vw, 52px);
-}
-
-.hero > p {
-  max-width: 34em;
-  margin-top: 20px;
-  font-size: clamp(18px, 1.6vw, 21px);
-}
-
-/* The title is the line with the cursor, so it shows its markdown, as in the app. */
-.marker {
-  color: var(--muted);
-  opacity: 0.7;
-}
-
-.caret {
-  display: inline-block;
-  width: 3px;
-  height: 1.05em;
-  margin: 0 -7px 0 4px;
-  background: currentColor;
-  vertical-align: -0.17em;
-  animation: blink 1.2s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.get {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 28px;
-}
-
-/* The first download button is a sunset, in every theme: indigo, magenta and
-   orange, with a little grain. The plain color is for browsers that do not know
-   gradients in oklch. */
-.get .button {
-  padding: 20px 38px;
-  border-radius: 14px;
-  background: #b0125f;
-  background:
-    var(--grain),
-    radial-gradient(circle at 100% 0, #e8542a, transparent 48%),
-    radial-gradient(circle at 0 100%, #1c1f8f, transparent 55%),
-    linear-gradient(100deg in oklch, #4a1590, #b0125f 60%, #c8321f);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 10px 28px -10px rgb(190 30 90 / 0.8);
-  color: #fff8ea;
-  font-size: 19px;
-  font-weight: 750;
-  transition: transform 0.3s;
-}
-
-.get .button:hover {
-  filter: saturate(1.15) brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.get span {
-  color: color-mix(in srgb, var(--text) 75%, var(--muted));
-  font-size: 16px;
-}
-
-/* Editor and themes */
-
-.window {
-  padding: 0 var(--gutter);
-}
-
-.shots img {
-  display: none;
-  width: 100%;
-  border-radius: 1.1% / 1.76%;
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 24px 60px -20px rgb(40 25 5 / 0.35),
-    0 30px 120px -30px rgb(176 18 95 / 0.55);
-}
-
-:root:not([data-theme]) .light,
-[data-theme="light"] .light,
-[data-theme="sepia"] .sepia,
-[data-theme="dark"] .dark {
-  display: block;
-}
-
-.themes {
-  display: flex;
-  justify-content: center;
-  width: fit-content;
-  margin: 28px auto 0;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  font-size: 16px;
-}
-
-.themes[hidden] {
-  display: none;
-}
-
-.themes legend {
+/* For screen readers only */
+.unseen {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -432,498 +150,936 @@ main::before {
   clip-path: inset(50%);
 }
 
+.button {
+  display: inline-block;
+  padding: 0.9em 1.15em;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 900 24px/1 var(--writing);
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 0.2s, translate 0.2s;
+}
+
+/* The button lifts like a block of type. */
+.button:hover {
+  box-shadow: 0 7px 0 var(--shade);
+  translate: 0 -5px;
+}
+
+.needs {
+  font-size: 16px;
+}
+
+/* Top */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  height: var(--bar);
+  padding: 0 var(--gutter);
+  background: var(--wall);
+  font: 700 17px var(--writing);
+  transition: background-color 0.4s;
+}
+
+.top a {
+  text-decoration: none;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-right: auto;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.sections {
+  display: flex;
+  gap: inherit;
+}
+
+.sections a {
+  padding: 10px 0;
+}
+
+.sections a:hover {
+  text-decoration: underline;
+}
+
+.languages {
+  display: flex;
+}
+
+.languages a {
+  padding: 12px 6px;
+}
+
+.languages img {
+  opacity: 0.6;
+}
+
+.languages a:hover img,
+.languages [aria-current] img {
+  opacity: 1;
+}
+
+.languages [aria-current] img {
+  box-shadow: 0 0 0 2px var(--wall), 0 0 0 4px var(--cream);
+}
+
+/* Books: --cover and --on-cover are the inks, --thick and --tall the size on the shelf. */
+
+.start {
+  --cover: var(--yellow);
+  --on-cover: var(--ink);
+  --thick: 1.2;
+  --tall: 92%;
+}
+
+.reading {
+  --cover: var(--blue);
+  --on-cover: #fff;
+  --thick: 1.25;
+  --tall: 96%;
+}
+
+.outline {
+  --cover: var(--red);
+  --on-cover: var(--cream);
+  --thick: 1.05;
+  --tall: 84%;
+}
+
+.formatting {
+  --cover: #f7a8bd;
+  --on-cover: #7a0f22;
+  --thick: 0.9;
+  --tall: 76%;
+}
+
+.structure {
+  --cover: #8fd0ea;
+  --on-cover: #0e2a4a;
+  --thick: 0.95;
+  --tall: 89%;
+}
+
+.focus {
+  --cover: var(--night);
+  --on-cover: var(--cream);
+  --thick: 1.1;
+  --tall: 81%;
+}
+
+.files {
+  --cover: #b9d36a;
+  --on-cover: #143d2c;
+  --thick: 0.95;
+  --tall: 78%;
+}
+
+.spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 330px;
+  padding: 0 var(--gutter);
+  border-bottom: 22px solid var(--board);
+  box-shadow: 0 12px 0 var(--shade);
+}
+
+.spine {
+  display: flex;
+  flex: var(--thick);
+  align-items: center;
+  max-width: 84px;
+  height: var(--tall);
+  padding: 20px 0;
+  overflow: hidden;
+  background: var(--cover);
+  box-shadow: inset 6px 0 0 #ffffff24, inset -8px 0 0 #0000001c;
+  color: var(--on-cover);
+  font: 900 18px/1.05 var(--reading);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  transition: translate 0.25s;
+}
+
+.spine:nth-child(odd) {
+  font-family: var(--writing);
+}
+
+/* In Brazil, the title on a spine reads from the bottom to the top. */
+:lang(pt-BR) .spine span {
+  margin-top: auto;
+  rotate: 180deg;
+}
+
+.spine:hover,
+.spine:focus-visible {
+  translate: 0 -16px;
+}
+
+.volume .book {
+  display: grid;
+  gap: 32px;
+  align-content: center;
+  padding: 44px var(--gutter);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--cover);
+  box-shadow: inset 9px 0 0 #0000001c, inset 12px 0 0 #ffffff24;
+  color: var(--on-cover);
+}
+
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover :is(h1, h2) {
+  position: relative;
+  padding: 7cqw 7cqw 0 9cqw;
+  font-size: 13cqw;
+}
+
+/* The title is longer in Portuguese, and has to end above the cursor. */
+:lang(pt-BR) .cover h1 {
+  font-size: 11cqw;
+}
+
+.volume .text {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+
+.start .button {
+  justify-self: start;
+}
+
+.start .text > p:first-child {
+  font-size: clamp(19px, 1.7vw, 25px);
+}
+
+/* A piece of the manuscript, on paper */
+.slip {
+  padding: 18px 16px;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 clamp(16px, 1.5vw, 20px)/1.35 var(--writing);
+  font-variation-settings: "MONO" 0.5;
+  white-space: nowrap;
+}
+
+.slip > div {
+  padding: 7px 10px;
+}
+
+.slip b {
+  color: #8f1d0a;
+  font-weight: 700;
+}
+
+.slip .level-2 {
+  margin-left: 20px;
+}
+
+.slip .level-3 {
+  margin-left: 40px;
+}
+
+.slip .current {
+  background: var(--yellow);
+}
+
+/* Only the current line shows its symbols, and that is the line under the pointer. */
+.lines > div:not(.current) b,
+.lines:hover > .current:not(:hover) b {
+  display: none;
+}
+
+.lines > div:hover b {
+  display: inline !important;
+}
+
+.lines:hover > div {
+  background: none;
+}
+
+.lines > div:hover {
+  background: var(--yellow);
+}
+
+pre.slip {
+  overflow-x: auto;
+  white-space: pre;
+  padding: 18px 24px;
+  font-variation-settings: "MONO" 1;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 6px;
+  color: var(--ink);
+  font: 700 20px/1 var(--writing);
+}
+
+.notes div {
+  padding: 24px 20px 40px;
+  background: var(--cream);
+  rotate: -3deg;
+}
+
+.notes div:nth-child(2) {
+  background: var(--red);
+  color: #fff;
+  rotate: 4deg;
+}
+
+.notes div:nth-child(3) {
+  background: var(--yellow);
+  rotate: 2deg;
+}
+
+.notes div:nth-child(4) {
+  background: #8fd0ea;
+  rotate: -5deg;
+}
+
+/* The open book: the manuscript and the printed page are in the same place, and the
+   cursor is where one ends and the other begins. */
+
+.reading .book {
+  position: relative;
+  padding: 0;
+  overflow: clip;
+  transition: --seam 0.35s ease-out;
+}
+
+.side {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px var(--gutter);
+}
+
+.typing {
+  background: var(--blue);
+  clip-path: inset(0 calc(100% - var(--seam)) 0 0);
+  color: #fff;
+}
+
+.print {
+  position: relative;
+  background: var(--cream);
+  clip-path: inset(0 0 0 var(--seam));
+  color: var(--ink);
+}
+
+.word {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.word > * {
+  grid-area: 1 / 1;
+}
+
+.typed {
+  font-family: var(--writing);
+  font-size: 0.95em;
+  font-variation-settings: "MONO" 0.3;
+}
+
+.typing .printed,
+.print .typed {
+  visibility: hidden;
+}
+
+.title {
+  margin-bottom: 0.4em;
+  font-size: clamp(36px, 4.6vw, 66px);
+}
+
+.title .typed {
+  font-weight: 1000;
+}
+
+.side .window {
+  width: 100%;
+  border-radius: 1.1% / 1.76%;
+}
+
+.pdf {
+  position: absolute;
+  right: 4%;
+  bottom: 3%;
+  width: 24%;
+  box-shadow: 0 10px 30px #0005;
+  rotate: 4deg;
+}
+
+.cursor {
+  --light: #fff9dc;
+  position: absolute;
+  top: 0;
+  left: var(--seam);
+  width: 60px;
+  height: 100%;
+  margin-left: -30px;
+  overflow: hidden;
+  fill: none;
+  filter: drop-shadow(0 0 5px #ffe98a) drop-shadow(0 0 14px #ffd21f);
+  stroke: var(--light);
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.cursor.foot {
+  scale: 1 -1;
+}
+
+.reading input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.reading .book:has(:focus-visible) {
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* Focus mode: one lit paragraph between lines that are only shapes. The book has
+   the color of the app in focus mode, so the picture has no edge. */
+
+.focus .book {
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+  background: var(--night);
+}
+
+.focus .book::before {
+  content: "";
+  height: 118px;
+  margin: 0 var(--gutter);
+  background:
+    linear-gradient(#3d3a35 0 0) 0 26px / 96% 20px,
+    linear-gradient(#3d3a35 0 0) 0 58px / 88% 20px,
+    linear-gradient(#3d3a35 0 0) 0 90px / 52% 20px;
+  background-repeat: no-repeat;
+}
+
+.lit {
+  margin-top: 14px;
+  padding: 30px var(--gutter) 32px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.lit h2 {
+  font-size: clamp(40px, 5vw, 72px);
+}
+
+.lit p {
+  max-width: 34em;
+  margin-top: 14px;
+}
+
+.focus img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: 32% 42%;
+}
+
+/* The rest of the files */
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: clamp(36px, 5vw, 64px) clamp(36px, 7vw, 110px);
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.points dt {
+  margin-bottom: 10px;
+  font-size: clamp(27px, 2.7vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.points dd {
+  max-width: 32em;
+}
+
+/* The whole window. The themes are three small books that stand on it. */
+
+.editor {
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+}
+
+.themes {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 84px;
+  margin: 0;
+  padding: 0 clamp(16px, 4vw, 60px);
+  border: 0;
+  font: 800 18px/1 var(--writing);
+}
+
+.themes[hidden] {
+  display: none;
+}
+
 .themes label {
   position: relative;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 0 24px;
+  background: #fffdf8;
+  color: #24211d;
   cursor: pointer;
+  transition: height 0.25s;
+}
+
+.themes .sepia {
+  background: #ecdcb6;
+  color: #43321f;
+}
+
+.themes .dark {
+  background: #1b1a18;
+  color: #dcd6cb;
+}
+
+.themes label:hover {
+  height: 62px;
+}
+
+.themes label:has(:checked) {
+  height: 80px;
+  box-shadow: inset 0 9px 0 var(--red);
+}
+
+.themes label:has(:focus-visible) {
+  z-index: 1;
+  outline: 4px solid var(--yellow);
 }
 
 .themes input {
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: 0;
   cursor: pointer;
-}
-
-.themes span {
-  display: block;
-  padding: 8px 20px;
-  border-radius: 8px;
-}
-
-.themes :checked + span {
-  background: linear-gradient(100deg, #4a1590, #b0125f);
-  color: #fff8ea;
-  font-weight: 700;
-}
-
-.themes :focus-visible + span {
-  outline: 3px solid #d98a2b;
-}
-
-/* Writing */
-
-.points {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  padding: clamp(64px, 8vw, 112px) var(--gutter);
-}
-
-.points > div {
-  --color: var(--one);
-  position: relative;
-  padding-bottom: 26px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color) 35%, var(--border));
-  border-radius: 14px;
-  background: var(--background);
-  transition:
-    translate 0.3s,
-    box-shadow 0.3s;
-}
-
-.points > div:nth-child(2) {
-  --color: var(--two);
-}
-
-.points > div:nth-child(3) {
-  --color: var(--three);
-}
-
-/* A light under the pointer. The script at the end of the page sets where it is. */
-.points > div::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(260px at var(--x, 50%) var(--y, 0), var(--color), transparent);
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
 }
 
-.points > div:hover {
-  box-shadow: 0 22px 44px -22px var(--color);
-  translate: 0 -4px;
-}
-
-.points > div:hover::after {
-  opacity: 0.16;
-}
-
-.points h2,
-.points .marker {
-  color: var(--color);
-  opacity: 1;
-}
-
-.points h2 {
-  margin: 22px 24px 0;
-  font-size: 20px;
-}
-
-.points p {
-  margin: 10px 24px 0;
-}
-
-/* A piece of the app: the outline, the text, or the files of the book. */
-.sample {
-  padding: 18px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
-  font: 16px/1.5 "Recursive", ui-monospace, monospace;
-  font-variation-settings: "MONO" 0.5;
-  white-space: nowrap;
-}
-
-.sample > div {
-  padding: 5px 10px;
-  border-radius: 7px;
-}
-
-.sample .level-2 {
-  margin-left: 18px;
-}
-
-.sample .level-3 {
-  margin-left: 36px;
-}
-
-.sample .current {
-  background: color-mix(in srgb, var(--color) 16%, var(--panel));
-  font-weight: 650;
-}
-
-.sample .caret {
-  width: 2px;
-  margin: 0 0 0 1px;
-}
-
-/* Focus mode: the picture has the color of the section, so it has no edge. */
-
-.focus {
-  padding-top: clamp(64px, 8vw, 112px);
-  background: var(--background);
-  color: var(--text);
-}
-
-.focus .text {
-  margin: 0 var(--gutter) clamp(28px, 4vw, 48px);
-}
-
-.focus img {
-  width: 100%;
-  max-height: 860px;
-  object-fit: cover;
-  object-position: 50% 30%;
-  mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
-}
-
-.focus h2 {
-  color: var(--three);
-}
-
-[data-theme="dark"] .focus {
-  border-top: 1px solid var(--border);
-}
-
-/* View mode and PDF */
-
-.reading {
-  padding: clamp(64px, 8vw, 112px) var(--gutter);
-  background: var(--background);
-  color: var(--text);
-}
-
-.reading h2 {
-  color: var(--two);
-}
-
-.pages {
-  position: relative;
-  margin-top: clamp(32px, 4vw, 56px);
-  padding: 0 14% 7% 0;
-}
-
-.pages .view {
+.shots img {
+  display: none;
   width: 100%;
   border-radius: 1.1% / 1.76%;
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 24px 60px -20px rgb(67 50 31 / 0.4);
 }
 
-.pages .pdf {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 34%;
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 20px 50px -12px rgb(67 50 31 / 0.5);
+:root:not([data-theme]) .shots .light,
+[data-theme="light"] .shots .light,
+[data-theme="sepia"] .shots .sepia,
+[data-theme="dark"] .shots .dark {
+  display: block;
 }
 
-/* Files */
-
-.files {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 48px clamp(36px, 7vw, 96px);
-  padding: clamp(64px, 8vw, 112px) var(--gutter);
-}
-
-[data-theme="sepia"] .files {
-  border-top: 1px solid var(--border);
-}
-
-.files pre {
-  margin-top: 28px;
-  padding: 20px 24px;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  font-size: 16px;
-  font-variation-settings: "MONO" 1;
-  line-height: 1.6;
-}
-
-.files h2 {
-  color: var(--one);
-}
-
-.files dt {
-  --color: var(--one);
-  padding-left: 14px;
-  border-left: 4px solid var(--color);
-  border-radius: 2px;
-  color: var(--color);
-  font-weight: 700;
-}
-
-.files dt:nth-of-type(2) {
-  --color: var(--two);
-}
-
-.files dt:nth-of-type(3) {
-  --color: var(--three);
-}
-
-.files dd {
-  margin: 4px 0 24px 18px;
-}
-
-.files dd:last-child {
-  margin-bottom: 0;
-}
-
-/* Download and guide */
-
-.download {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 64px clamp(36px, 7vw, 96px);
-  padding: clamp(64px, 8vw, 112px) var(--gutter);
-  background: #8a1260;
-  background:
-    var(--grain),
-    radial-gradient(circle at 100% 0, #b83a14, transparent 45%),
-    radial-gradient(circle at 0 100%, #1c1f8f, transparent 55%),
-    linear-gradient(100deg in oklch, #3f1285, #9c1058 60%, #a82a1a);
-  color: #fff8ea;
-}
-
-.download .button {
-  margin-top: 24px;
-  background: #fff8ea;
-  color: #3f1285;
-  transition:
-    translate 0.3s,
-    box-shadow 0.3s;
-}
-
-.download .button:hover {
-  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6);
-  translate: 0 -2px;
-}
-
-.download .needs {
-  color: #f3dcdc;
-}
-
-.needs {
-  color: var(--muted);
-  font-size: 16px;
-}
+/* The author, then the two ways to go on */
 
 blockquote {
-  margin: 0;
-  padding: clamp(64px, 8vw, 112px) var(--gutter);
+  padding: clamp(72px, 9vw, 140px) var(--gutter);
+  background: var(--paper);
+  color: var(--on-paper);
 }
 
 blockquote p {
-  width: fit-content;
-  max-width: 30em;
-  background: linear-gradient(100deg, var(--one), var(--two) 55%, var(--three));
-  background-clip: text;
-  color: transparent;
-  font-size: clamp(22px, 2.6vw, 30px);
+  max-width: 24em;
+  font-size: clamp(26px, 3.4vw, 48px);
   font-style: italic;
-  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 blockquote footer {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 16px;
+  margin-top: 24px;
+}
+
+.last {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+}
+
+.last section {
+  padding: clamp(56px, 7vw, 100px) var(--gutter);
+}
+
+.last p {
+  max-width: 32em;
+  margin: 20px 0 28px;
+}
+
+.last .needs {
+  margin: 18px 0 0;
+}
+
+.download {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.download h2 {
+  font-size: clamp(52px, 9vw, 136px);
+}
+
+.download .button {
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.download .button:hover {
+  box-shadow: 0 7px 0 var(--red);
+}
+
+.last .guide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-left: clamp(20px, 4vw, 56px);
+  background: #8fd0ea;
+  color: #0e2a4a;
+}
+
+.guide h2 {
+  font-size: clamp(36px, 3.8vw, 56px);
+}
+
+.guide .button {
+  background: #0e2a4a;
+  color: #fff;
+  font-size: 20px;
+}
+
+.last :focus-visible {
+  outline-color: var(--ink);
 }
 
 .end {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 24px var(--gutter) 40px;
-  border-top: 1px solid var(--border);
-  font-size: 16px;
+  gap: 8px 28px;
+  padding: 26px var(--gutter) 40px;
+  border-top: 22px solid var(--board);
+  font: 600 16px var(--writing);
 }
 
 .end span {
   flex: 1;
 }
 
-/* Three boxes side by side would be too narrow here, so each one is a row. */
-@media (min-width: 701px) and (max-width: 1000px) {
-  .points {
-    grid-template-columns: 1fr;
-  }
-
-  .points > div {
-    display: grid;
-    grid-template: auto 1fr / 300px 1fr;
-    padding: 0;
-  }
-
-  .points p {
-    margin-bottom: 24px;
-  }
-
-  .sample {
-    grid-row: 1 / 3;
-    border-right: 1px solid var(--border);
-    border-bottom: 0;
+/* One below the other, a cover is beside its text when there is room for both. */
+@media (min-width: 700px) {
+  .volume:not(.reading, .focus) .book {
+    grid-template-columns: minmax(0, 400px) minmax(0, 480px);
+    gap: 48px;
   }
 }
 
-/* On a phone, a whole window would be too small to read, so it runs off the edge. */
-@media (max-width: 700px) {
-  html {
-    scroll-padding-top: 92px;
+/* Only the shelf holds the scroll, so only there is something to skip. */
+.skip {
+  display: none;
+}
+
+/* All books on one shelf. A book that is out takes the place of its spine. */
+
+/* Links go at once to their place. A smooth scroll would take out every book on the way. */
+.on-shelf {
+  scroll-behavior: auto;
+}
+
+.on-shelf .library {
+  height: 480vh;
+  overflow-x: clip;
+}
+
+.on-shelf .stage {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100vh - var(--bar));
+  margin: 0 var(--gutter);
+  container-type: inline-size;
+}
+
+/* The board under the books is the button, from one side of the window to the other. */
+.on-shelf .skip {
+  position: absolute;
+  inset: auto calc(50% - 50vw) 12px;
+  display: block;
+  background: var(--board);
+  box-shadow: 0 12px 0 var(--shade);
+  color: var(--ink);
+  font: 800 17px/36px var(--writing);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.on-shelf .skip:hover {
+  background: var(--yellow);
+}
+
+.on-shelf .skip:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -6px;
+}
+
+.on-shelf .shelf {
+  --unit: clamp(54px, 4.7cqw, 68px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: calc(100% - 48px);
+  padding-top: 24px;
+}
+
+.on-shelf .spines {
+  display: contents;
+}
+
+.on-shelf .spine {
+  flex: none;
+  width: calc(var(--thick) * var(--unit));
+  max-width: none;
+  margin-right: 4px;
+  font-size: clamp(20px, 2.9vh, 28px);
+  transition: width 0.55s cubic-bezier(0.3, 0.9, 0.3, 1), margin 0.55s, translate 0.25s;
+}
+
+.on-shelf .spine[aria-current] {
+  width: 0;
+  margin-right: 0;
+}
+
+/* The seven books are 7.4 units thick together. */
+.on-shelf .volume {
+  --out: calc(100cqw - (7.4 - var(--thick)) * var(--unit) - 24px);
+  flex: none;
+  width: 0;
+  height: min(100%, 860px);
+  overflow: clip;
+  overflow-clip-margin: 0;
+  transition: width 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.on-shelf .volume.open {
+  width: var(--out);
+}
+
+.on-shelf .volume .book {
+  width: calc(var(--out) - 4px);
+  height: 100%;
+}
+
+.on-shelf .volume:not(.reading, .focus) .book {
+  grid-template-columns: 47% 1fr;
+  gap: 36px;
+  align-content: stretch;
+  align-items: end;
+  padding: 0 28px 0 0;
+}
+
+.on-shelf .cover {
+  aspect-ratio: auto;
+  width: 100%;
+  height: min(100%, 47cqw);
+}
+
+.on-shelf .volume .text {
+  align-self: center;
+}
+
+.on-shelf .reading .book {
+  grid-template-rows: 100%;
+}
+
+.on-shelf .side {
+  gap: 26px;
+  padding: 34px 40px 0;
+}
+
+.on-shelf :is(.title, .lit h2) {
+  font-size: clamp(42px, 4.5cqw, 66px);
+}
+
+.on-shelf .side .window {
+  flex: none;
+}
+
+.on-shelf .focus .book {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.on-shelf .focus .book::before {
+  margin: 0 40px;
+}
+
+.on-shelf .lit {
+  padding-inline: 40px;
+}
+
+.on-shelf .focus img {
+  min-height: 0;
+  max-height: none;
+}
+
+/* The spine with the focus has no width while its book is out, so the book shows it. */
+.on-shelf .shelf:has(.spine[aria-current]:focus-visible) .open .book {
+  outline: 4px solid var(--yellow);
+  outline-offset: -4px;
+}
+
+/* The order on the shelf: each book is next to its spine. */
+.on-shelf .reading {
+  order: 1;
+}
+
+.on-shelf .outline {
+  order: 2;
+}
+
+.on-shelf .formatting {
+  order: 3;
+}
+
+.on-shelf .structure {
+  order: 4;
+}
+
+.on-shelf .focus {
+  order: 5;
+}
+
+.on-shelf .files {
+  order: 6;
+}
+
+@media (max-width: 699px) {
+  body {
+    font-size: 18px;
   }
 
   .top {
-    padding-block: 6px;
+    font-size: 15px;
   }
 
-  /* The gap shrinks so that the links stay on one line, also on the smallest phones. */
-  .sections {
-    order: 1;
-    gap: clamp(6px, 20vw - 58px, 24px);
-    width: 100%;
-    white-space: nowrap;
+  .name {
+    gap: 8px;
+    font-size: 19px;
+  }
+
+  .name img {
+    width: 32px;
+    height: 32px;
   }
 
   .sections a {
-    padding: 6px 0;
+    padding: 12px 0;
   }
 
-  .window {
-    padding-right: 0;
+  .languages a {
+    padding-inline: 4px;
   }
 
-  .shots {
-    padding: 1px 0 1px 1px;
+  .start .book {
+    padding-top: 8px;
+  }
+
+  /* A shorter cover, so that the button is on the first screen */
+  .start .cover {
+    aspect-ratio: 0.88;
+  }
+
+  .start .cover h1,
+  :lang(pt-BR) .cover h1 {
+    font-size: 9.5cqw;
+  }
+
+  .start .button {
+    justify-self: stretch;
+  }
+
+  /* The whole window would be too small to read, so it runs off the edge. */
+  .side .window,
+  .shots img {
+    width: 680px;
+    max-width: none;
+  }
+
+  .typing .window,
+  .print .window {
+    margin-left: -140px;
+  }
+
+  .editor {
     overflow: hidden;
   }
 
-  .shots img {
-    width: 640px;
-    max-width: none;
-    box-shadow: 0 0 0 1px var(--border);
+  .pdf {
+    width: 42%;
   }
 
-  .points {
+  .last {
     grid-template-columns: 1fr;
   }
 
-  .themes {
-    margin-right: auto;
-    transform: translateX(calc(var(--gutter) / -2));
-  }
-
-  .focus img {
-    height: 460px;
-    object-position: 34% 30%;
-  }
-
-  .pages {
-    padding: 0 0 34%;
-  }
-
-  .pages .pdf {
-    width: 52%;
+  .last .guide {
+    padding-left: var(--gutter);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .caret,
-  main::before {
-    animation: none;
-  }
-
-  .get .button {
-    transition: none;
-  }
-}
-
-/* Things that move with the scroll, in the browsers that can do it. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .top::after {
-      animation: progress linear both;
-      animation-timeline: scroll();
-    }
-
-    .points > div {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-
-    .pages .pdf {
-      animation: swing linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
-    .shots {
-      animation: lean linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-  }
-}
-
-@keyframes progress {
-  to {
-    transform: none;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    scale: 0.92;
-  }
-}
-
-@keyframes swing {
-  from {
-    transform: translate(18%, 14%) rotate(9deg);
-  }
-
-  to {
-    transform: rotate(2deg);
-  }
-}
-
-@keyframes lean {
-  from {
-    transform: perspective(1400px) rotateX(14deg) scale(0.95);
-  }
-}
-
-/* A new theme opens like a circle, from the button of the visitor. */
-::view-transition-old(root) {
-  animation: none;
-}
-
-::view-transition-new(root) {
-  animation: reveal 0.7s ease-in-out;
-  mix-blend-mode: normal;
-}
-
-@keyframes reveal {
-  from {
-    clip-path: circle(0 at var(--x) var(--y));
-  }
-
-  to {
-    clip-path: circle(150vmax at var(--x) var(--y));
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

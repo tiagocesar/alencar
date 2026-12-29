@@ -19,6 +19,7 @@ nav:
   files: "Your files"
   download: "Download"
   guide: "Guide"
+  skip: "Skip to content"
 
 download_button: "Download for Mac"
 

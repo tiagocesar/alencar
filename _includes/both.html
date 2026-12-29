@@ -1,0 +1,3 @@
+{%- comment -%} Each word in the two typefaces, one on the other, so that the lines break in the same places. {%- endcomment -%}
+{%- assign words = include.text | split: " " -%}
+{%- for word in words %}<span class="word"><span class="typed">{{ word }}</span><span class="printed">{{ word }}</span></span> {% endfor -%}
