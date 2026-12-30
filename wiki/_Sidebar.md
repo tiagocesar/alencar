@@ -4,7 +4,7 @@
 - [Writing and the outline](Writing-and-the-outline)
 - [Books and files](Books-and-files)
 - [Focus mode and view mode](Focus-mode-and-view-mode)
-- [Exporting a PDF](Exporting-a-PDF)
+- [Exporting](Exporting)
 - [Saving and backup](Saving-and-backup)
 - [Settings](Settings)
 - [Keyboard shortcuts](Keyboard-shortcuts)

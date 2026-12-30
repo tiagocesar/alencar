@@ -23,15 +23,17 @@ The app is still in early development. This is where I publish its new versions 
 
 ### Writing
 
-When you start a line with `#`, it becomes a part or a chapter in the outline, which follows you while you type (highlighting on what part you're in), and takes you to any place in the book by just clicking on what part you want to go to. Bold and italic show their symbols (markdown syntax) only on the line you are working on, so the rest of the text looks clean.
+When you start a line with `#`, it becomes a part or a chapter in the outline, which follows you while you type (highlighting on what part you're in), and takes you to any place in the book by just clicking on what part you want to go to. Bold and italic show their symbols (markdown syntax) only on the line you are working on, so the rest of the text looks clean. You can also collapse the text below any heading, to see only the part you are working on.
 
 If you want to see only your text and nothing of the interface, focus mode takes the whole screen and dims everything, except the current paragraph. There are also light, sepia and dark themes, a word and page count, and a word goal if you want to have one.
 
+Find and replace works in the open file, and there is a search for all the files of the book, for when you don't remember where you wrote something.
+
 The spell checker works in English and Brazilian Portuguese; the setting is per book so you can write different books in different languages. I plan on expanding this to more languages, with help of the community. Spanish and German are on the roadmap.
 
-### Reading
+### Reading and sharing
 
-View mode shows your text laid out like a printed book, and you can export it as a PDF with that same layout to share with friends, family, or your editor.
+View mode shows your text laid out like a printed book, and you can export it as a PDF with that same layout to share with friends, family, or your editor. You can also export an EPUB for e-readers, or a Word document, either with the look of the PDF or in the manuscript format that publishers ask for.
 
 ### Keeping your work safe
 
@@ -85,6 +87,8 @@ Alencar is opinionated with regards to headings, so for consistency, use either 
 | New file | <kbd>⌘ N</kbd> |
 | Import file to book | <kbd>⇧ ⌘ I</kbd> |
 | Find | <kbd>⌘ F</kbd> |
+| Find and replace | <kbd>⌥ ⌘ F</kbd> |
+| Search in the book | <kbd>⌥ ⇧ ⌘ F</kbd> |
 | Show or hide the files | <kbd>⌘ 1</kbd> |
 | Show or hide the outline | <kbd>⌘ 2</kbd> |
 | Focus mode | <kbd>⇧ ⌘ F</kbd> |
@@ -94,7 +98,7 @@ Alencar is opinionated with regards to headings, so for consistency, use either 
 
 ## Guide
 
-You can just open Alencar and write, but if you want to know how something works, or what else the app can do, there is a guide in the [wiki](https://github.com/tiagocesar/alencar/wiki). It starts with [your first book](https://github.com/tiagocesar/alencar/wiki/Getting-started), and explains things like [how to import a text you already have](https://github.com/tiagocesar/alencar/wiki/Books-and-files#bring-in-a-text-you-already-have), [where new pages start in the PDF](https://github.com/tiagocesar/alencar/wiki/Exporting-a-PDF#where-a-new-page-starts) and [how to get an older version back](https://github.com/tiagocesar/alencar/wiki/Saving-and-backup#get-an-older-version-back). There is also a page for [when something doesn't work](https://github.com/tiagocesar/alencar/wiki/Troubleshooting).
+You can just open Alencar and write, but if you want to know how something works, or what else the app can do, there is a guide in the [wiki](https://github.com/tiagocesar/alencar/wiki). It starts with [your first book](https://github.com/tiagocesar/alencar/wiki/Getting-started), and explains things like [how to import a text you already have](https://github.com/tiagocesar/alencar/wiki/Books-and-files#bring-in-a-text-you-already-have), [how to export your book](https://github.com/tiagocesar/alencar/wiki/Exporting) and [how to get an older version back](https://github.com/tiagocesar/alencar/wiki/Saving-and-backup#get-an-older-version-back). There is also a page for [when something doesn't work](https://github.com/tiagocesar/alencar/wiki/Troubleshooting).
 
 ## Feedback
 

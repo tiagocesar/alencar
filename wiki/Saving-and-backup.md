@@ -22,6 +22,12 @@ Alencar keeps each text as it was at the end of each day you worked on it, for t
 
 The version of a day is only there after that day ends, so for something you deleted a few minutes ago, use undo (<kbd>⌘ Z</kbd>).
 
+## Hidden files in your book
+
+The folder of each book also has some hidden files and folders of Alencar, whose names start with a dot. They have the settings of the book, the order of its files, its older versions, and your writing statistics, and they are in the book so that they move and sync with it.
+
+The statistics are in `.statistics`: how many words you typed and deleted in the manuscript in each hour, but not the words themselves. The app doesn't show them yet. It records them now because I want to add reports later, and past days can't be recorded afterwards. Alencar doesn't send them anywhere; they stay with your book, including in iCloud Drive and in your backup if you use them.
+
 ## Backup
 
 A backup is a second copy of all your books in another place, such as your Dropbox folder or another drive. To turn it on, open the settings (<kbd>⌘ ,</kbd>) and click **Choose…** next to **Backup**.

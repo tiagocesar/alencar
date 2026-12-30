@@ -17,13 +17,13 @@ The first time, Alencar opens a sample book that explains the basics. You can wr
 
 The window has three parts:
 
-- **Files**, on the left, with the files of the open book. The name of the book is above them.
+- **Files**, on the left, with the files of the open book. The name of the book is above them, and so is the field to [search the book](Books-and-files#search-the-book).
 - **The editor**, in the middle, where you write.
 - **The outline**, on the right, with the headings of the open file.
 
 The bar at the top shows the name of the file, how many words and pages it has, and the icons for everything else. If you leave the pointer on an icon, you see its name and its shortcut.
 
-<img src="images/top-bar.png" alt="The top bar: 499 of 40,000 words, 11 pages, and the icons for the files, the outline, focus mode, view mode, exporting a PDF and the settings" width="392">
+<img src="images/top-bar.png" alt="The top bar: 853 of 40,000 words, 11 pages, and the icons for the files, the outline, focus mode, view mode, exporting and the settings" width="392">
 
 You can hide the files with <kbd>⌘ 1</kbd> and the outline with <kbd>⌘ 2</kbd>, and drag the inner edge of each one to change its width.
 
@@ -31,9 +31,9 @@ You can hide the files with <kbd>⌘ 1</kbd> and the outline with <kbd>⌘ 2</kb
 
 1. Press <kbd>⇧ ⌘ N</kbd>, or click the name of the open book and choose **New Book…**.
 2. Give it a name, and choose its language, which is the one the spell checker will use.
-3. If you want to, set a word goal. The typical lengths of a short story, a novelette, a novella and a novel are right below it.
+3. If you want to, write the name of the author, which goes into some of the [exports](Exporting), and set a word goal. The typical lengths of a short story, a novelette, a novella and a novel are right below it.
 
-<img src="images/new-book.png" alt="The question for a new book, with its name, its language, a word goal of 80,000, and the typical lengths of books" width="500">
+<img src="images/new-book.png" alt="The question for a new book, with its name, its language, its author, a word goal of 80,000, and the typical lengths of books" width="500">
 
 The book opens with an empty manuscript, and you can start typing. There is no need to save, because Alencar does it as you type.
 

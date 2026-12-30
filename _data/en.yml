@@ -65,7 +65,7 @@ focus:
 
 reading:
   title: "Live preview and export"
-  text: "Live preview shows your text in Literata, a typeface made for long reading. Export a PDF to easily share your current manuscript with friends, family, or your editor. More formats soon!"
+  text: "Live preview shows your text in Literata, a typeface made for long reading. Export a PDF to easily share your current manuscript with friends, family, or your editor, an EPUB for e-readers, or a Word document, also in the manuscript format that publishers ask for."
   image_view: "View mode in the sepia theme, with the opening chapter set like a printed book."
   image_pdf: "Page 2 of the exported PDF."
 

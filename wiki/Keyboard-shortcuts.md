@@ -20,6 +20,8 @@
 | Find | <kbd>⌘ F</kbd> |
 | Find next | <kbd>⌘ G</kbd> |
 | Find previous | <kbd>⇧ ⌘ G</kbd> |
+| Find and replace | <kbd>⌥ ⌘ F</kbd> |
+| Search in the book | <kbd>⌥ ⇧ ⌘ F</kbd> |
 
 ## View
 

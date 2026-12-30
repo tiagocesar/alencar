@@ -38,6 +38,14 @@ Press <kbd>⌘ N</kbd> to add a file for your characters, places, loose ends, or
 - **To delete a file,** right-click it and choose **Move to Trash…**. It goes to the Trash of macOS, so you can still get it back.
 - **To group files in subfolders,** create the folders in the Finder, and they show in the list.
 
+## Search the book
+
+To find something in any file of the book, type it in the field above the files, or press <kbd>⌥ ⇧ ⌘ F</kbd> to go there. The results take the place of the files, with the text around each match, and a click on one opens it in the editor.
+
+<img src="images/search.png" alt="A search for lighthouse: three matches in the manuscript and one in the file Places, each with the text around it" width="700">
+
+The two buttons beside the field are the same as in [find](Writing-and-the-outline#find-and-replace), for upper and lower case and for whole words. It searches the text of the files, and not their names. To see the files again, press Esc in the field, or clear it.
+
 ## Bring in a text you already have
 
 Press <kbd>⇧ ⌘ I</kbd> and choose one or more `.md` or `.txt` files. Alencar copies them into the open book, and the originals stay as they were.
@@ -50,4 +58,4 @@ After importing, right-click the file with your book and choose **Use as Manuscr
 
 Click the name of the book, choose **Book Settings…**, and type how many words you want the book to have. The top bar then shows how far you are, such as `1,234 of 80,000 words`, when the manuscript is open.
 
-<img src="images/book-settings.png" alt="The settings of a book, with its language and a word goal of 40,000" width="500">
+<img src="images/book-settings.png" alt="The settings of a book, with its language, its author and a word goal of 40,000" width="500">
