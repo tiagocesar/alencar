@@ -26,7 +26,7 @@ download_button: "Baixar para Mac"
 hero:
   title: "Um app simples para escrever livros no Mac"
   text: "Abra e escreva. O livro inteiro é um único arquivo. Os títulos permitem que você navegue por ele, e tudo é salvo enquanto você digita."
-  needs: "Versão de pré-lançamento; macOS 13 ou posterior em Macs com chip Apple"
+  needs: "Versão de pré-lançamento; macOS 13 ou posterior, chip Intel ou Apple"
 
 editor:
   label: "O editor"
@@ -86,7 +86,7 @@ files:
 download:
   title: "Baixe o Alencar"
   text: "O Alencar está no início do desenvolvimento. Ele oferece suporte a português do Brasil e inglês, tanto na interface quanto no corretor ortográfico."
-  needs: "macOS 13 ou posterior; chip Apple (M1 ou mais novo)."
+  needs: "macOS 13 ou posterior; chip Intel ou Apple."
 
 # O guia é a wiki do GitHub, por enquanto só em inglês.
 guide:

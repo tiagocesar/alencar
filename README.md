@@ -43,7 +43,7 @@ You can also choose a second place for your books, such as your Dropbox folder, 
 
 ## Install
 
-You need macOS 13 or later, on a Mac with Apple silicon (M1 or newer). The app is yet not notarized, so there's extra safety steps during the first execution (after that, the app supports auto updates so you won't see new alerts).
+You need macOS 13 or later, on a Mac with Intel or Apple silicon. The app is yet not notarized, so there's extra safety steps during the first execution (after that, the app supports auto updates so you won't see new alerts).
 
 1. Download the `.dmg` file of the [latest version](https://github.com/tiagocesar/alencar/releases/latest).
 2. Open it, and drag Alencar to the Applications folder.

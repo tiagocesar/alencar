@@ -26,7 +26,7 @@ download_button: "Download for Mac"
 hero:
   title: "A simple Mac app for writing books"
   text: "Open it, and write. The whole book is one single file. Your headings allow you to navigate it, and everything is saved as you type."
-  needs: "Prerelease; macOS 13 or later on Apple silicon"
+  needs: "Prerelease; macOS 13 or later, Intel or Apple silicon"
 
 editor:
   label: "The editor"
@@ -86,7 +86,7 @@ files:
 download:
   title: "Get Alencar"
   text: "Alencar is in early development. It supports English and Brazilian Portuguese, both for the interface and the spell checker."
-  needs: "macOS 13 or later; Apple silicon (M1 or newer)."
+  needs: "macOS 13 or later; Intel or Apple silicon."
 
 # The guide is the wiki on GitHub.
 guide:

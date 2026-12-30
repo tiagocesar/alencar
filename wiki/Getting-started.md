@@ -1,6 +1,6 @@
 ## Install the app
 
-You need macOS 13 or later, on a Mac with Apple silicon (M1 or newer).
+You need macOS 13 or later, on a Mac with Intel or Apple silicon.
 
 1. Download the `.dmg` file of the [latest version](https://github.com/tiagocesar/alencar/releases/latest).
 2. Open it, and drag Alencar to the Applications folder.
